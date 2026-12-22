@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>썸 병원 체험판</title>
+<meta name="claude:search" content="의사와 환자 역할로 만나는 소셜 파티 웹사이트의 체험판. 연애 테스트로 진료 차트를 만들고, 신청하고, 가상 참가자와 1:1 진료, 가짜 증상 찾기, 진단서, 재진 예약까지 해본다. 운영진 화면과 대형 화면도 있다. 핑크와 라임, 검은 테두리의 카드 디자인.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>:root{color-scheme:light;--pink:#E83986;--deep:#B81E6C;--lime:#C8FF1F;--card:#FBFBF7;--ink:#17070F;--soft:#6B4A5A;--rose:#FFD9E8;--sh:5px 5px 0 var(--ink);--disp:'Black Han Sans','Noto Sans KR',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pink);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font:400 34px/1.18 var(--disp);letter-spacing:-.01em}h2{font-size:27px}h3{font-size:17px;font-weight:900;line-height:1.35}
+small,.small{font-size:14px;color:var(--soft);line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.boot{padding:40vh 20px;text-align:center;font-weight:700}
+.page{max-width:480px;margin:0 auto;padding:18px 18px 64px;display:grid;gap:18px;align-content:start;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:900}
+.top b{font:400 22px var(--disp)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:var(--sh);padding:20px;display:grid;gap:12px}
+.card.lime{background:var(--lime)}.card.rose{background:var(--rose)}.card.deep{background:var(--ink);color:#fff}.card.deep small{color:#FFD9E8}
+.btn{display:block;width:100%;min-height:54px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--lime);box-shadow:4px 4px 0 var(--ink);font-weight:900;font-size:17px;text-align:center;text-decoration:none;color:var(--ink)}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sub{background:var(--card)}.btn.dark{background:var(--ink);color:#fff}.btn:disabled{background:#E3D3DA;color:#7A6470;cursor:not-allowed;box-shadow:none}
+.btn.s{min-height:44px;width:auto;font-size:14px;padding:8px 12px;box-shadow:none;border-radius:9px;display:inline-block}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.pick{width:100%;min-height:52px;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;display:flex;gap:12px;align-items:center;line-height:1.4}
+.pick[aria-pressed=true]{background:var(--lime);box-shadow:3px 3px 0 var(--ink)}
+.pick i{flex:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;font:900 14px/1 sans-serif}
+.pick[aria-pressed=true] i::after{content:'✓'}
+.list{display:grid;gap:10px}
+label.f{display:grid;gap:6px;font-weight:700}label.f small{font-weight:400}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:10px 12px;font-size:16px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}.chk input{flex:none;width:24px;height:24px;margin:1px 0;accent-color:var(--deep)}
+.bar{height:12px;border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-right:2px solid var(--ink)}
+.chip{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;background:#fff;white-space:nowrap}
+.pulse{display:block;width:100%;height:44px}
+.pulse path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+/* 첫 화면 */
+.home{max-width:1080px;margin:0 auto;padding:0 18px 56px;display:grid;gap:26px}
+.hero{display:grid;gap:30px;align-items:center;padding-top:6px}
+.hero h1{font-size:clamp(46px,14vw,82px);line-height:1.02}
+.hero .say{font-size:18px;font-weight:700;margin:14px 0 20px;max-width:30em}
+.chart{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:9px 9px 0 var(--ink);padding:52px 22px 24px;transform:rotate(-2.5deg);margin:22px 6px 12px;display:grid;gap:14px}
+.chart::before{content:'';position:absolute;left:50%;top:-20px;width:128px;height:44px;margin-left:-64px;background:var(--lime);border:3px solid var(--ink);border-radius:12px 12px 6px 6px}
+.chart::after{content:'';position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;background:var(--pink);border:3px solid var(--ink);border-radius:50%}
+.chart dl{display:grid;grid-template-columns:4.2em 1fr;gap:9px 12px;font-size:16px}.chart dt{color:var(--soft)}.chart dd{font-weight:700;border-bottom:2px dashed #D9BFCB;padding-bottom:7px}
+.stamp{position:absolute;right:14px;bottom:14px;transform:rotate(-13deg);border:4px solid var(--deep);color:var(--deep);border-radius:12px;font:400 25px/1 var(--disp);padding:9px 12px;background:var(--card)}
+.steps{display:grid;gap:14px}.steps li{display:grid;gap:4px}
+.steps b{font:400 23px/1.25 var(--disp)}
+.info dt{font-size:14px;color:var(--soft)}.info dd{font-weight:700;font-size:18px;margin-bottom:10px}
+details{border-bottom:2px solid var(--ink);padding:4px 0}summary{cursor:pointer;font-weight:900;padding:12px 0;min-height:44px}details p{padding-bottom:14px}
+footer{font-size:14px;font-weight:500;line-height:1.7}footer a{color:inherit;font-weight:700}
+.two{display:grid;gap:26px}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr 1fr;min-height:560px}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.steps{grid-template-columns:repeat(4,1fr);gap:22px}}
+/* 당일 */
+.bigroom{text-align:center;gap:2px}.bigroom b{font:400 92px/1 var(--disp)}
+.time{font:400 56px/1 var(--disp);font-variant-numeric:tabular-nums;text-align:center}
+.statusbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;position:sticky;top:8px;z-index:3}
+.statusbar .time{font-size:36px;color:var(--lime)}.statusbar p{font-weight:700;line-height:1.35}
+.sym{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;background:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sym.fake{background:var(--ink);color:var(--lime)}.sym span{flex:none;font-size:13px}
+.dx{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px;display:grid;gap:8px}.dx b{font:400 23px/1.3 var(--disp)}
+.ppl{display:grid;gap:10px}.who{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px}.who>div{flex:1}.who b{display:block}.who strong{font:400 25px/1 var(--disp)}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:2px 2px 8px;margin:0 -2px}.scroll>*{flex:none}
+/* 대형 화면 */
+.screen{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:4vmin;gap:2vmin}
+.screen header,.screen footer{display:flex;justify-content:space-between;align-items:center;font:400 clamp(20px,4vmin,48px)/1.2 var(--disp)}
+.screen main{display:grid;place-content:center;text-align:center;gap:2vmin}
+.screen .huge{font:400 clamp(90px,36vmin,520px)/.95 var(--disp);font-variant-numeric:tabular-nums}
+.screen .cap{font:400 clamp(30px,8.5vmin,120px)/1.15 var(--disp)}
+/* 운영진 */
+.adm{max-width:1120px;margin:0 auto;padding:14px 16px 60px;display:grid;gap:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{min-height:44px;border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 16px;font-weight:900}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.adm .card{gap:14px;border-radius:12px}.cols{display:grid;gap:16px}@media(min-width:860px){.cols{grid-template-columns:3fr 2fr;align-items:start}}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 26px}.kpis div{font-size:14px;color:var(--soft)}.kpis b{display:block;font:400 30px/1.1 var(--disp);color:var(--ink)}
+.page .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.p{border-top:2px solid #E9D5DE;padding:12px 0;display:grid;gap:8px}.p:first-child{border:0}.p .h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}.rooms div{border:2px solid var(--ink);border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;line-height:1.45}.rooms b{font-size:15px}
+.warn{background:var(--rose);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100vw - 32px);z-index:20}#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:3px solid var(--ink);border-radius:16px;box-shadow:var(--sh);padding:22px;width:min(420px,calc(100vw - 32px));max-height:88vh;background:var(--card);color:var(--ink)}dialog::backdrop{background:#17070fb0}dialog .in{display:grid;gap:14px}dialog img{width:100%;border-radius:10px;border:2px solid var(--ink)}
+/* 인쇄 */
+.print{background:#fff;padding:20px;min-height:100vh}.bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.band{border:1px solid #000;padding:8px;display:flex;gap:10px;align-items:center;break-inside:avoid;font-size:13px}.band svg{width:92px;height:92px;flex:none}
+.print table{border-collapse:collapse;width:100%;font-size:12px}.print th,.print td{border:1px solid #000;padding:4px 6px;text-align:left}
+@media print{body{background:#fff}.noprint{display:none!important}.print{padding:0}.pg{break-before:page}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.beat path{stroke-dasharray:900;animation:beat 2.6s linear infinite}@keyframes beat{from{stroke-dashoffset:900}to{stroke-dashoffset:-900}}
+
+#demo{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-size:14px}
+#demo div{display:flex;gap:6px}#demo button{min-height:44px;border:2px solid #fff;border-radius:9px;background:none;color:#fff;font-weight:700;padding:6px 11px;font-size:14px}
+#demo [aria-pressed=true]{background:#fff;color:var(--ink)}#demo #step{background:var(--lime);border-color:var(--lime);color:var(--ink)}#demo button:disabled{opacity:.6}
+.statusbar{top:var(--db,70px)}.screen{min-height:calc(100vh - 62px)}@media(max-width:640px){.statusbar{top:118px}#demo{justify-content:space-between}#demo p{width:100%;text-align:center;display:none}}
+</style></head><body>
+<div id="demo"><p>체험판 · 가상 참가자 46명과 함께해요</p><div><button data-d="me">참가자</button><button data-d="admin">운영진</button><button data-d="screen">대형 화면</button></div><div><button id="step">행사 당일로 가기</button><button id="reset">처음부터</button></div></div>
+<div id="app"><p class="boot">차트를 가져오는 중이에요</p></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dlg"></dialog>
+<script>// 문구와 문항. 글을 고치고 싶으면 이 파일만 바꾸면 됩니다.
+(function (g) {
+  const TYPES = {
+    plum:   { name: '자두형', full: '불같은 직진 자두형', color: '#FF7DB8', desc: '마음이 움직이면 숨기지 않는 사람. 망설이기보다 먼저 다가가요.',
+      sym: ['좋아하면 하루 안에 티가 난다', '답장이 오면 바로 읽는다', '고백을 먼저 해봤다', '밀당을 못 한다'] },
+    mango:  { name: '망고형', full: '은근한 다정 망고형', color: '#FFB733', desc: '작은 약속도 소중히 기억하는 사람. 천천히 스며드는 다정함이 있어요.',
+      sym: ['상대의 커피 취향을 외운다', '싫다는 말을 잘 못 한다', '챙겨주고 생색을 못 낸다', '속상해도 괜찮다고 한다'] },
+    cond:   { name: '컨디션형', full: '신중한 관찰 컨디션형', color: '#FFE03A', desc: '첫인상보다 신뢰를 보는 사람. 한 번 정하면 진지하게 이어가요.',
+      sym: ['답장을 세 번 고쳐 쓴다', '관심 가는 사람의 SNS를 정독한다', '마음을 여는 데 한 달 걸린다', '좋아할수록 말이 없어진다'] },
+    grape:  { name: '샤인머스캣형', full: '자유로운 영혼 샤인머스캣형', color: '#B9EE3B', desc: '늘 새로운 가능성을 보는 사람. 함께할수록 다른 매력이 나와요.',
+      sym: ['연애해도 혼자 있는 날이 필요하다', '계획 없는 데이트가 좋다', '가끔 반나절씩 연락이 끊긴다', '같은 데이트 코스는 지루하다'] },
+    mint:   { name: '민트초코형', full: '반전 매력 민트초코형', color: '#6FEBD0', desc: '겉으로는 다 알 수 없는 사람. 알면 알수록 빠져드는 반전이 있어요.',
+      sym: ['첫인상이 차갑다는 말을 듣는다', '좋아하면 오히려 장난친다', '친해지면 말이 열 배 많아진다', '질투해도 안 한 척한다'] },
+  };
+  const ORDER = ['plum', 'mango', 'cond', 'grape', 'mint'];
+  const Q = [
+    ['파티에서 눈길이 가는 사람을 발견했다면?', '솔직하게 먼저 다가간다', '편하게 웃으며 챙겨준다', '분위기를 조금 더 살핀다', '재미있는 일을 함께 제안한다', '예상 못 한 한마디를 건넨다'],
+    ['첫 데이트, 내가 고르고 싶은 장소는?', '설렘 가득한 야경 스폿', '대화하기 좋은 아늑한 카페', '조용한 전시나 산책길', '처음 가보는 팝업과 페스티벌', '내 숨겨진 단골 공간'],
+    ['좋아하는 마음을 표현하는 나의 방식은?', '좋아한다고 바로 말하기', '작은 선물과 다정한 메시지', '상대 이야기를 오래 들어주기', '함께할 새로운 경험 만들기', '무심한 듯 특별하게 챙기기'],
+    ['상대의 답장이 늦어진다면?', '내가 한 번 더 연락한다', '바쁜가 보다, 안부를 남긴다', '차분하게 기다려본다', '내 할 일을 즐기고 있다', '장난스러운 짤을 하나 보낸다'],
+    ['우리 사이에 가장 필요한 것은?', '솔직한 마음과 확신', '따뜻한 배려와 편안함', '신뢰와 서로를 알아갈 시간', '자유와 함께하는 모험', '다름을 존중하는 호기심'],
+    ['갑자기 주말 약속이 비었다면?', '보고 싶다고 바로 연락한다', '상대가 좋아할 계획을 짠다', '서로 가능한 시간을 확인한다', '즉흥적으로 가까운 곳에 떠난다', '평소와 다른 데이트를 제안한다'],
+    ['처음 만난 사람과 대화할 때 나는?', '궁금한 걸 적극적으로 묻는다', '공감하며 편안하게 만든다', '이야기를 듣고 조금씩 말한다', '재밌는 에피소드를 꺼낸다', '엉뚱한 질문으로 웃게 한다'],
+    ['연인이 속상한 하루를 보냈다면?', '바로 만나러 갈게!', '좋아하는 간식을 챙겨준다', '말할 준비가 될 때까지 기다린다', '기분 전환하러 같이 나간다', '웃음과 진지함을 함께 건넨다'],
+    ['나를 두근거리게 하는 순간은?', '분명하게 마음을 표현할 때', '작은 습관까지 기억해 줄 때', '나의 생각을 깊이 이해할 때', '새로운 경험을 함께할 때', '몰랐던 매력을 발견할 때'],
+    ['의견이 다를 때 나의 모습은?', '바로 솔직하게 이야기한다', '상대 마음부터 헤아린다', '생각을 정리하고 대화한다', '다른 방법을 같이 찾아본다', '예상 밖의 관점으로 풀어본다'],
+    ['친구들이 말하는 연애 속 나는?', '좋아하면 티가 확 나는 사람', '늘 따뜻하게 챙기는 사람', '신중하지만 진심인 사람', '함께 있으면 지루하지 않은 사람', '알수록 새로운 사람'],
+    ['오늘의 인연에게 건네고 싶은 말은?', '우리, 조금 더 알아갈래요?', '오늘 함께해서 참 좋았어요', '당신의 이야기가 더 궁금해요', '다음엔 새로운 곳에 가봐요', '아직 보여줄 매력이 많아요'],
+  ];
+  const ASK = ['마지막으로 그랬던 게 언제예요?', '그때 상대는 어떤 반응이었어요?', '친구들도 그걸 알고 있어요?', '언제부터 그런 증상이 있었어요?', '그럴 때 기분이 어때요?', '셋 중에 가장 자주 나타나는 증상은 뭐예요?'];
+  const DIAG = ['웃을 때 눈을 못 마주치는 병', '리액션이 너무 좋은 병', '눈웃음이 반칙인 병', '이야기를 너무 잘 들어주는 병', '목소리가 자꾸 생각나는 병', '첫 만남에 편해지는 병'];
+  const ELEM = { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' };
+  const ELEM_DESC = { wood: '새싹처럼 쑥쑥 자라는 기운', fire: '분위기를 밝히는 반짝이는 기운', earth: '곁을 든든하게 지키는 기운', metal: '기준이 또렷하고 단단한 기운', water: '깊고 유연하게 흐르는 기운' };
+  const FAQ = [
+    ['혼자 가도 되나요?', '네, 대부분 혼자 와요. 진료실이 자동으로 정해져서 어색할 틈이 없어요.'],
+    ['진짜 병원인가요?', '아니에요. 의사와 환자 역할을 맡아 대화하는 놀이 행사예요. 실제 진료나 의료 상담은 하지 않아요.'],
+    ['참가비가 있나요?', '무료예요. 노쇼 방지 보증금 1만 원은 참석하면 돌려드려요.'],
+    ['술을 꼭 마셔야 하나요?', '아니요, 논알콜 음료도 준비돼 있어요.'],
+    ['제 정보가 공개되나요?', '확정된 참가자에게 닉네임, 맛 유형, 궁합만 보여요. 원하지 않으면 비공개로 신청할 수 있어요.'],
+  ];
+  const C = { TYPES, ORDER, Q, ASK, DIAG, ELEM, ELEM_DESC, FAQ };
+  g.Content = C; if (typeof module === 'object' && module.exports) module.exports = C;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>// 행사 규칙. 서버와 체험판이 같은 파일을 씁니다. 화면 코드는 app.js에 있습니다.
+(function (g) {
+  const C = typeof require === 'function' && typeof module === 'object' ? require('./content.js') : g.Content;
+  const CAP = 24, ROUNDS = 8, HALF = 4;
+  const STAGE = { talk: 240, pick: 60, diag: 120 }, SWAP_SEC = 600;
+  const WINDOWS = 4;
+  class Oops extends Error {}
+  const no = m => { throw new Oops(m); };
+
+  // ── 사주 오행 ─────────────────────────────
+  const E5 = ['wood', 'fire', 'earth', 'metal', 'water'];
+  // 음력: [해, 설날 양력, 달마다 29일이면 0 / 30일이면 1, 윤달 번호]
+  const LUNAR = [[1996,'1996-02-19','010110101101',0],[1997,'1997-02-08','001010110110',0],[1998,'1998-01-28','1001001101110',5],[1999,'1999-02-16','100100101110',0],[2000,'2000-02-05','110010010110',0],[2001,'2001-01-24','1110010010101',4],[2002,'2002-02-12','110101001010',0],[2003,'2003-02-01','110110100101',0],[2004,'2004-01-22','0101101010101',2],[2005,'2005-02-09','010101101100',0],[2006,'2006-01-29','1010101011011',7],[2007,'2007-02-18','001001011101',0],[2008,'2008-02-07','100100101101',0],[2009,'2009-01-26','1100100101011',5]];
+  const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10);
+  function solar(y, m, d) {
+    const t = Date.UTC(y, m - 1, d), x = new Date(t);
+    return x.getUTCFullYear() === y && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? iso(t) : null;
+  }
+  function lunarToSolar(y, m, d, leap) {
+    const L = LUNAR.find(r => r[0] === y); if (!L) return null;
+    if (leap && L[3] !== m) return null;
+    let i = m - 1; if (L[3] && (m > L[3] || (m === L[3] && leap))) i++;
+    if (d < 1 || d > 29 + +L[2][i]) return null;
+    let t = Date.parse(L[1]); for (let k = 0; k < i; k++) t += (29 + +L[2][k]) * DAY;
+    return iso(t + (d - 1) * DAY);
+  }
+  const leapMonth = y => (LUNAR.find(r => r[0] === y) || [])[3] || 0;
+  function elementOf(isoDate) {
+    const days = Math.round((Date.parse(isoDate) - Date.UTC(2000, 0, 1)) / DAY);
+    return E5[Math.floor((((4 + days) % 10) + 10) % 10 / 2)];
+  }
+  function ageOn(birth, day) {
+    const [a, b, c] = birth.split('-').map(Number), [x, y, z] = day.split('-').map(Number);
+    return x - a - (y < b || (y === b && z < c) ? 1 : 0);
+  }
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return (h ^ h >>> 13) >>> 0; }
+  function match(a, b) {
+    const k = Math.abs(E5.indexOf(a.element) - E5.indexOf(b.element)), h = hash([a.id, b.id].sort().join('|'));
+    if (k === 0) return { rel: '소울메이트', pct: 80 + h % 10, w: 2 };
+    if (k === 1 || k === 4) return { rel: '천생연분', pct: 90 + h % 9, w: 3 };
+    return { rel: '단짠단짠', pct: 70 + h % 10, w: 1 };
+  }
+  function typeFrom(answers) {
+    const n = {}; answers.forEach(a => n[a] = (n[a] || 0) + 1);
+    const top = Math.max(...Object.values(n));
+    return [...answers].reverse().find(a => n[a] === top);
+  }
+
+  // ── 상태 ─────────────────────────────
+  const fresh = () => ({ v: 1,
+    config: { site: '썸 병원', dateText: '2027년 1월 중 (날짜 확정 예정)', eventDay: '2027-01-30', place: '홍대 레이어 파티', placeDetail: '서울 마포구 잔다리로32길 31, 3층', applyOpen: true, listOpen: false, firstDoctor: 'F' },
+    people: [], sessions: [], picks: {}, matches: [], help: [], seq: 1,
+    ev: { phase: 'before', round: 0, stage: null, endsAt: 0, paused: 0 } });
+  // phase: before 행사 전 / checkin 입장 / round 진료 / swap 교대 / review 진단서 확인 / revisit 재진 예약 / done 퇴원
+  const byId = (s, id) => s.people.find(p => p.id === id);
+  const real = p => p && !p.staff;
+  const confirmed = s => s.people.filter(p => real(p) && p.status === 'confirmed');
+  const roundOf = (s, r) => s.sessions.filter(x => x.round === r);
+  const mine = (s, id, r) => s.sessions.find(x => x.round === r && (x.doc === id || x.pat === id));
+  const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+
+  // 시간이 지나면 다음 단계로. 모든 요청 앞에서 부릅니다.
+  function tick(s, now) {
+    const e = s.ev; let moved = false;
+    while (e.endsAt && !e.paused && now >= e.endsAt) {
+      const at = e.endsAt; moved = true;
+      if (e.phase === 'swap') { e.endsAt = 0; break; }
+      if (e.phase !== 'round') { e.endsAt = 0; break; }
+      if (e.stage === 'talk') { e.stage = 'pick'; e.pickAt = at; e.endsAt = at + STAGE.pick * 1000; }
+      else if (e.stage === 'pick') { closePick(s); e.stage = 'diag'; e.endsAt = at + STAGE.diag * 1000; }
+      else { e.stage = 'end'; e.endsAt = 0; }
+    }
+    return moved;
+  }
+  function closePick(s) { roundOf(s, s.ev.round).forEach(x => { if (x.ok == null) { x.ok = false; x.late = true; x.ms = STAGE.pick * 1000; } }); }
+
+  // ── 진료실 배정 ─────────────────────────────
+  // 비용이 가장 작은 짝짓기 (헝가리안)
+  function hungarian(c) {
+    const n = c.length, u = Array(n + 1).fill(0), v = Array(n + 1).fill(0), p = Array(n + 1).fill(0), w = Array(n + 1).fill(0);
+    for (let i = 1; i <= n; i++) {
+      p[0] = i; let j0 = 0; const mv = Array(n + 1).fill(Infinity), used = Array(n + 1).fill(false);
+      do {
+        used[j0] = true; const i0 = p[j0]; let d = Infinity, j1 = 0;
+        for (let j = 1; j <= n; j++) if (!used[j]) {
+          const cur = c[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < mv[j]) { mv[j] = cur; w[j] = j0; }
+          if (mv[j] < d) { d = mv[j]; j1 = j; }
+        }
+        for (let j = 0; j <= n; j++) if (used[j]) { u[p[j]] += d; v[j] -= d; } else mv[j] -= d;
+        j0 = j1;
+      } while (p[j0] !== 0);
+      do { const j1 = w[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+    }
+    const r = Array(n); for (let j = 1; j <= n; j++) r[p[j] - 1] = j - 1; return r;
+  }
+  function filler(s, gender, tok) {
+    const n = s.people.filter(p => p.staff).length + 1, t = C.ORDER[n % 5];
+    const p = { id: 'p' + s.seq++, token: tok(), staff: true, nick: '당직 스태프 ' + n, name: '스태프', phone: '', gender, type: t, element: E5[n % 5],
+      symptoms: [{ id: 'a', text: C.TYPES[t].sym[0] }, { id: 'b', text: C.TYPES[t].sym[1] }, { id: 'c', text: C.TYPES[C.ORDER[(n + 1) % 5]].sym[0], fake: true }],
+      consent: { list: false }, status: 'confirmed', paid: true, here: true };
+    s.people.push(p); return p;
+  }
+  function assign(s, tok) {
+    if (s.ev.phase === 'round' || s.ev.phase === 'swap' || s.ev.round > 0) no('진료가 시작된 뒤에는 전체 배정을 다시 만들 수 없어요. 자리 바꾸기를 써 주세요.');
+    s.people = s.people.filter(p => !p.staff);
+    const here = confirmed(s).filter(p => p.here), F = here.filter(p => p.gender === 'F'), M = here.filter(p => p.gender === 'M');
+    const n = Math.max(F.length, M.length);
+    if (n < ROUNDS) no('8번 모두 다른 사람을 만나려면 한쪽이 최소 8명은 있어야 해요. 지금은 여 ' + F.length + '명, 남 ' + M.length + '명이에요.');
+    if (n > CAP) no('한쪽이 24명을 넘었어요.');
+    while (F.length < n) F.push(filler(s, 'F', tok)); while (M.length < n) M.push(filler(s, 'M', tok));
+    const W = F.map(f => M.map(m => f.staff || m.staff ? 0 : match(f, m).w)), used = F.map(() => M.map(() => false));
+    const gotF = F.map(() => false), gotM = M.map(() => false), rounds = [];
+    for (let r = 0; r < ROUNDS; r++) {
+      const cost = F.map((f, i) => M.map((m, j) => used[i][j] ? 1e6 : -(W[i][j] + (W[i][j] === 3 ? (gotF[i] ? 0 : 40) + (gotM[j] ? 0 : 40) : 0)) + (hash(f.id + m.id + r) % 100) / 1000));
+      const a = hungarian(cost);
+      a.forEach((j, i) => { used[i][j] = true; if (W[i][j] === 3) gotF[i] = gotM[j] = true; });
+      rounds.push(a);
+    }
+    s.sessions = [];
+    rounds.forEach((a, r) => {
+      const docF = (r < HALF) === (s.config.firstDoctor === 'F');
+      a.forEach((j, i) => { const doc = docF ? F[i] : M[j], pat = docF ? M[j] : F[i];
+        s.sessions.push({ id: 's' + (r + 1) + '-' + (docF ? i + 1 : j + 1), round: r + 1, room: docF ? i + 1 : j + 1, doc: doc.id, pat: pat.id, guess: null, ok: null, ms: null, diag: '' }); });
+    });
+    s.sessions.sort((a, b) => a.round - b.round || a.room - b.room);
+    return { people: here.length, staff: 2 * n - here.length, noBest: gotF.filter((x, i) => !x && !F[i].staff).length + gotM.filter((x, i) => !x && !M[i].staff).length };
+  }
+  function dupes(s) {
+    const seen = new Set(), bad = [];
+    s.sessions.forEach(x => { if (!real(byId(s, x.doc)) || !real(byId(s, x.pat))) return; const k = [x.doc, x.pat].sort().join(); if (seen.has(k)) bad.push(k); seen.add(k); });
+    return bad.length;
+  }
+  function nextOpenRound(s) { return s.ev.phase === 'round' || s.ev.phase === 'swap' ? s.ev.round + 1 : 1; }
+
+  // ── 화면에 보낼 값 ─────────────────────────────
+  const clock = (s, now) => { const e = s.ev; return { phase: e.phase, round: e.round, stage: e.stage, paused: !!e.paused, left: e.endsAt ? Math.max(0, Math.ceil((e.endsAt - (e.paused || now)) / 1000)) : null }; };
+  const pub = s => { const c = s.config; return { site: c.site, dateText: c.dateText, eventDay: c.eventDay, place: c.place, placeDetail: c.placeDetail, applyOpen: c.applyOpen }; };
+  const seeDiags = s => s.ev.phase === 'revisit' || s.ev.phase === 'done';
+  function meView(s, p, now) {
+    const e = s.ev, v = { cfg: pub(s), listOpen: s.config.listOpen, clock: clock(s, now) };
+    v.me = { nick: p.nick, type: p.type, element: p.element, symptoms: p.symptoms, status: p.status, paid: !!p.paid, here: !!p.here, staff: !!p.staff, inList: !!p.consent.list };
+    if (p.status !== 'confirmed') return v;
+    const asDoc = s.sessions.filter(x => x.doc === p.id && x.ok != null), asPat = s.sessions.filter(x => x.pat === p.id && x.ok != null);
+    v.score = { right: asDoc.filter(x => x.ok).length, sticks: asDoc.filter(x => x.ok).length + asPat.filter(x => !x.ok).length };
+    v.diagCount = s.sessions.filter(x => x.pat === p.id && x.diag).length;
+    const seat = r => { const x = mine(s, p.id, r); return x ? { room: x.room, role: x.doc === p.id ? 'doc' : 'pat', round: r } : null; };
+    if (e.phase === 'checkin') v.next = p.here ? seat(1) : null;
+    if (e.phase === 'swap') v.next = seat(e.round + 1);
+    if (e.phase === 'round') {
+      const x = mine(s, p.id, e.round);
+      v.next = e.round < ROUNDS && e.round !== HALF ? seat(e.round + 1) : null;
+      if (x) {
+        const isDoc = x.doc === p.id, o = byId(s, isDoc ? x.pat : x.doc), m = match(p, o), done = x.ok != null;
+        v.now = { id: x.id, room: x.room, role: isDoc ? 'doc' : 'pat', partner: { nick: o.nick, type: o.type, pct: m.pct, rel: m.rel } };
+        if (isDoc) {
+          v.now.symptoms = [...o.symptoms].sort((a, b) => hash(x.id + a.id) - hash(x.id + b.id)).map(y => ({ id: y.id, text: y.text }));
+          const h = hash(x.id); v.now.ask = [0, 1, 2].map(i => C.ASK[(h + i) % C.ASK.length]);
+          v.now.diag = x.diag;
+        }
+        if (done) v.now.result = { ok: x.ok, late: !!x.late, guess: x.guess, fake: o && (isDoc ? o : p).symptoms.find(y => y.fake).id, stick: x.ok === isDoc };
+      }
+    }
+    if (seeDiags(s)) {
+      v.diags = s.sessions.filter(x => x.pat === p.id && x.diag && !x.hidden).map(x => ({ id: x.id, text: x.diag, from: byId(s, x.doc).nick }));
+      v.met = s.sessions.filter(x => x.doc === p.id || x.pat === p.id).map(x => byId(s, x.doc === p.id ? x.pat : x.doc)).filter(real).map(o => ({ id: o.id, nick: o.nick, type: o.type, pct: match(p, o).pct }));
+      v.picks = s.picks[p.id] || null;
+    }
+    if (e.phase === 'done') v.matches = s.matches.filter(m => m.a === p.id || m.b === p.id).map(m => ({ nick: byId(s, m.a === p.id ? m.b : m.a).nick, window: m.window, turn: m.turn })).sort((a, b) => a.turn - b.turn);
+    return v;
+  }
+  function makeMatches(s) {
+    const out = [], busy = {}, win = {};
+    const ids = Object.keys(s.picks);
+    ids.forEach(a => s.picks[a].forEach(b => {
+      if (a < b && (s.picks[b] || []).includes(a)) {
+        let t = 1; while ((busy[a] || []).includes(t) || (busy[b] || []).includes(t) || (win[t] || 0) >= WINDOWS) t++;
+        (busy[a] = busy[a] || []).push(t); (busy[b] = busy[b] || []).push(t); win[t] = (win[t] || 0) + 1;
+        out.push({ a, b, window: win[t], turn: t });
+      }
+    }));
+    s.matches = out;
+  }
+
+  // ── 요청 처리 ─────────────────────────────
+  const OPEN = {
+    info: (s, a, x) => { const c = confirmed(s); return { cfg: pub(s), full: { F: c.filter(p => p.gender === 'F').length >= CAP, M: c.filter(p => p.gender === 'M').length >= CAP } }; },
+    screen: (s, a, x) => ({ cfg: { site: s.config.site }, clock: clock(s, x.now), found: s.sessions.filter(y => y.ok).length, seen: s.sessions.filter(y => y.ok != null).length }),
+    apply: (s, a, x) => {
+      if (!s.config.applyOpen) no('지금은 신청을 받지 않아요.');
+      if (s.people.length > 1500) no('신청이 너무 많아요. 운영진에게 알려 주세요.');
+      const nick = clean(a.nick, 8), name = clean(a.name, 20), phone = String(a.phone || '').replace(/\D/g, '');
+      if (nick.length < 2) no('닉네임은 2~8자로 적어 주세요.');
+      if (/^(당직|비공개)/.test(nick)) no('다른 닉네임을 써 주세요.');
+      if (s.people.some(p => p.nick === nick)) no('이미 쓰는 닉네임이에요. 다른 이름을 골라 주세요.');
+      if (name.length < 2) no('이름을 적어 주세요.');
+      if (!/^01\d{8,9}$/.test(phone)) no('휴대폰 번호를 확인해 주세요.');
+      if (s.people.some(p => p.phone === phone)) no('이미 신청한 번호예요. 링크를 잃어버렸다면 운영진에게 알려 주세요.');
+      if (a.gender !== 'F' && a.gender !== 'M') no('성별을 골라 주세요.');
+      if (!C.ORDER.includes(a.type) || !E5.includes(a.element)) no('테스트를 먼저 끝내 주세요.');
+      const own = C.TYPES[a.type].sym, t = Array.isArray(a.real) ? [...new Set(a.real)] : [];
+      if (t.length !== 2 || !t.every(y => own.includes(y))) no('나와 맞는 증상 2개를 골라 주세요.');
+      const fake = clean(a.fake, 20); if (fake.length < 2) no('가짜 증상을 적어 주세요.');
+      if (own.includes(fake)) no('내 유형의 증상 말고 다른 가짜 증상을 써 주세요.');
+      const c = a.consent || {};
+      if (!a.ageOk) no('만 19세 이상 20대 솔로인지 확인해 주세요.');
+      if (!c.privacy) no('개인정보 수집에 동의해야 신청할 수 있어요.');
+      if (!c.photo) no('촬영 안내에 동의해야 참여할 수 있어요.');
+      const full = confirmed(s).filter(p => p.gender === a.gender).length >= CAP;
+      const p = { id: 'p' + s.seq++, token: x.tok(), nick, name, phone, gender: a.gender, type: a.type, element: a.element,
+        symptoms: [{ id: 'a', text: t[0] }, { id: 'b', text: t[1] }, { id: 'c', text: fake, fake: true }].map((y, i, all) => y),
+        consent: { privacy: true, photo: true, list: !!c.list, at: x.now }, status: full ? 'waiting' : 'pending', paid: false, here: false, at: x.now };
+      // 저장 순서로 가짜를 알아낼 수 없게 번호를 섞습니다.
+      const ids = ['a', 'b', 'c'].sort((m, n) => hash(p.token + m) - hash(p.token + n)); p.symptoms.forEach((y, i) => y.id = ids[i]);
+      s.people.push(p); x.changed = true;
+      return { token: p.token, status: p.status };
+    },
+  };
+  const MINE = {
+    me: (s, a, x, p) => meView(s, p, x.now),
+    list: (s, a, x, p) => {
+      if (p.status !== 'confirmed') no('참가가 확정되면 볼 수 있어요.');
+      if (!s.config.listOpen) no('명단은 곧 공개돼요.');
+      return confirmed(s).filter(o => o.id !== p.id).map(o => o.consent.list ? { nick: o.nick, type: o.type, ...(({ pct, rel }) => ({ pct, rel }))(match(p, o)) } : { hidden: true })
+        .sort((m, n) => (n.pct || 0) - (m.pct || 0));
+    },
+    checkin: (s, a, x, p) => { if (p.status !== 'confirmed') no('아직 참가 확정 전이에요.'); if (s.ev.phase === 'before') no('입장은 행사 당일에 열려요.'); p.here = true; x.changed = true; },
+    guess: (s, a, x, p) => {
+      const e = s.ev, y = mine(s, p.id, e.round);
+      if (e.phase !== 'round' || !y || y.doc !== p.id) no('지금은 진단할 차례가 아니에요.');
+      if (y.ok != null) no('이미 진단했어요.');
+      if (e.stage !== 'pick') no('진단 시간에 고를 수 있어요.');
+      if (e.paused) no('잠시 멈춘 상태예요.');
+      const o = byId(s, y.pat), sy = o.symptoms.find(z => z.id === a.symptom); if (!sy) no('증상을 하나 골라 주세요.');
+      y.guess = sy.id; y.ok = !!sy.fake; y.ms = Math.max(0, x.now - e.pickAt); x.changed = true;
+    },
+    diagnose: (s, a, x, p) => {
+      const y = s.sessions.find(z => z.id === a.id && z.doc === p.id), t = clean(a.text, 30);
+      if (!y || y.round !== s.ev.round || s.ev.phase !== 'round' || y.ok == null) no('지금은 진단서를 쓸 수 없어요.');
+      if (t.length < 2) no('진단명을 적어 주세요.');
+      y.diag = t; x.changed = true;
+    },
+    report: (s, a, x, p) => { const y = s.sessions.find(z => z.id === a.id && z.pat === p.id); if (!y || !seeDiags(s)) no('찾을 수 없어요.'); y.hidden = y.reported = true; x.changed = true; },
+    revisit: (s, a, x, p) => {
+      if (s.ev.phase !== 'revisit') no('재진 예약 시간이 아니에요.');
+      const ok = s.sessions.filter(z => z.doc === p.id || z.pat === p.id).map(z => z.doc === p.id ? z.pat : z.doc).filter(id => real(byId(s, id)));
+      const l = [...new Set(Array.isArray(a.ids) ? a.ids : [])]; if (l.length > 3 || !l.every(id => ok.includes(id))) no('오늘 만난 사람 중 3명까지 고를 수 있어요.');
+      if (p.staff) no('스태프는 예약할 수 없어요.');
+      s.picks[p.id] = l; x.changed = true;
+    },
+    help: (s, a, x, p) => { if (!s.help.some(h => h.who === p.id && !h.done)) { s.help.push({ id: 'h' + s.seq++, who: p.id, at: x.now }); x.changed = true; } },
+    cancel: (s, a, x, p) => { if (s.sessions.some(z => z.doc === p.id || z.pat === p.id)) no('배정이 끝난 뒤에는 운영진에게 알려 주세요.'); s.people = s.people.filter(o => o !== p); x.changed = true; },
+  };
+  const startRound = (s, r, now) => Object.assign(s.ev, { phase: 'round', round: r, stage: 'talk', endsAt: now + STAGE.talk * 1000, paused: 0, pickAt: 0 });
+  function nextStep(s) {
+    const e = s.ev;
+    if (e.phase === 'before') return { to: 'checkin', label: '입장 시작' };
+    if (e.phase === 'checkin') return { to: 'round', label: '1라운드 시작', block: s.sessions.length ? '' : '먼저 진료실을 배정해 주세요.' };
+    if (e.phase === 'round') {
+      const b = e.stage === 'end' ? '' : '지금 라운드가 끝나면 누를 수 있어요.';
+      if (e.round === HALF) return { to: 'swap', label: '역할 교대 시작', block: b };
+      if (e.round === ROUNDS) return { to: 'review', label: '진료 마치기', block: b };
+      return { to: 'round', label: (e.round + 1) + '라운드 시작', block: b };
+    }
+    if (e.phase === 'swap') return { to: 'round', label: '5라운드 시작' };
+    if (e.phase === 'review') return { to: 'revisit', label: '진단서 공개하고 재진 예약 열기' };
+    if (e.phase === 'revisit') return { to: 'done', label: '예약 마감하고 결과 공개' };
+    return null;
+  }
+  const ADMIN = {
+    dash: (s, a, x) => {
+      const n = s.sessions, rank = s.people.filter(real).map(p => { const l = n.filter(y => y.doc === p.id && y.ok); return { nick: p.nick, right: l.length, ms: l.reduce((t, y) => t + y.ms, 0) }; }).filter(r => r.right).sort((m, k) => k.right - m.right || m.ms - k.ms).slice(0, 5);
+      return { cfg: s.config, clock: clock(s, x.now), next: nextStep(s), openRound: nextOpenRound(s),
+        people: s.people.map(p => ({ id: p.id, token: p.token, nick: p.nick, name: p.name, phone: p.phone, gender: p.gender, type: p.type, status: p.status, paid: !!p.paid, here: !!p.here, staff: !!p.staff, list: !!p.consent.list, at: p.at })),
+        rooms: n.map(y => ({ id: y.id, round: y.round, room: y.room, doc: y.doc, pat: y.pat, ok: y.ok })), dupes: dupes(s), rank,
+        diags: n.filter(y => y.diag).map(y => ({ id: y.id, text: y.diag, from: byId(s, y.doc).nick, to: byId(s, y.pat).nick, hidden: !!y.hidden, reported: !!y.reported })),
+        help: s.help.filter(h => !h.done).map(h => { const y = mine(s, h.who, s.ev.round), p = byId(s, h.who); return { id: h.id, nick: p ? p.nick : '', room: y ? y.room : null, at: h.at }; }),
+        booked: Object.keys(s.picks).length, pairs: s.matches.length };
+    },
+    config: (s, a, x) => {
+      const c = s.config, d = a.set || {};
+      ['site', 'dateText', 'place', 'placeDetail'].forEach(k => { if (k in d) { const t = clean(d[k], 60); if (t) c[k] = t; } });
+      if ('eventDay' in d) { if (!/^\d{4}-\d\d-\d\d$/.test(d.eventDay) || isNaN(Date.parse(d.eventDay))) no('행사 날짜를 확인해 주세요.'); c.eventDay = d.eventDay; }
+      ['applyOpen', 'listOpen'].forEach(k => { if (k in d) c[k] = !!d[k]; });
+      if ('firstDoctor' in d) { if (s.sessions.length) no('배정을 만들기 전에만 바꿀 수 있어요.'); c.firstDoctor = d.firstDoctor === 'M' ? 'M' : 'F'; }
+      x.changed = true;
+    },
+    person: (s, a, x) => {
+      const p = byId(s, a.id); if (!p) no('참가자를 찾을 수 없어요.');
+      if ('paid' in a) p.paid = !!a.paid;
+      if ('here' in a) p.here = !!a.here;
+      if (a.status) {
+        if (!['pending', 'confirmed', 'waiting'].includes(a.status)) no('상태를 확인해 주세요.');
+        if (a.status === 'confirmed' && p.status !== 'confirmed' && confirmed(s).filter(o => o.gender === p.gender).length >= CAP) no((p.gender === 'F' ? '여성' : '남성') + ' 24명이 모두 찼어요.');
+        if (a.status !== 'confirmed' && s.sessions.some(y => y.doc === p.id || y.pat === p.id)) no('이미 진료실이 배정됐어요. 배정 화면에서 다른 사람으로 바꿔 주세요.');
+        p.status = a.status;
+      }
+      x.changed = true;
+    },
+    remove: (s, a, x) => { const p = byId(s, a.id); if (!p) no('참가자를 찾을 수 없어요.'); if (s.sessions.some(y => y.doc === p.id || y.pat === p.id)) no('이미 배정된 참가자는 지울 수 없어요.'); s.people = s.people.filter(o => o !== p); x.changed = true; },
+    assign: (s, a, x) => { x.changed = true; return assign(s, x.tok); },
+    // 아직 시작하지 않은 라운드에서 두 환자의 자리를 바꿉니다.
+    swapRooms: (s, a, x) => {
+      const r = +a.round, l = roundOf(s, r), p = l.find(y => y.room === +a.a), q = l.find(y => y.room === +a.b);
+      if (r < nextOpenRound(s)) no('이미 시작한 라운드는 바꿀 수 없어요.'); if (!p || !q || p === q) no('서로 다른 진료실 두 곳을 골라 주세요.');
+      const was = dupes(s); [p.pat, q.pat] = [q.pat, p.pat];
+      if (dupes(s) > was) { [p.pat, q.pat] = [q.pat, p.pat]; no('이렇게 바꾸면 이미 만나는 사람을 또 만나게 돼요.'); }
+      x.changed = true;
+    },
+    // 늦게 왔거나 먼저 간 사람: 다음 라운드부터 다른 사람이 대신 앉습니다.
+    replace: (s, a, x) => {
+      const p = byId(s, a.out); if (!p || !s.sessions.length) no('바꿀 사람을 골라 주세요.');
+      let q = a.in ? byId(s, a.in) : null;
+      if (a.in && (!q || q.gender !== p.gender || q.status !== 'confirmed')) no('같은 성별의 확정된 참가자만 앉을 수 있어요.');
+      const from = nextOpenRound(s); if (q && s.sessions.some(y => y.round >= from && (y.doc === q.id || y.pat === q.id))) no('이미 자리가 있는 사람이에요.');
+      if (!q) q = filler(s, p.gender, x.tok); q.here = true;
+      s.sessions.forEach(y => { if (y.round >= from) { if (y.doc === p.id) y.doc = q.id; if (y.pat === p.id) y.pat = q.id; } });
+      x.changed = true; return { nick: q.nick };
+    },
+    next: (s, a, x) => {
+      const e = s.ev, n = nextStep(s); if (!n) no('행사가 끝났어요.'); if (n.block) no(n.block);
+      if (a.from !== undefined && a.from !== e.phase + e.round) no('다른 기기에서 이미 넘겼어요.'); // 두 번 눌림 방지
+      if (n.to === 'round') startRound(s, e.phase === 'checkin' ? 1 : e.round + 1, x.now);
+      else if (n.to === 'swap') Object.assign(e, { phase: 'swap', stage: null, endsAt: x.now + SWAP_SEC * 1000, paused: 0 });
+      else { if (n.to === 'done') makeMatches(s); Object.assign(e, { phase: n.to, stage: null, endsAt: 0, paused: 0 }); }
+      x.changed = true;
+    },
+    skip: (s, a, x) => { const e = s.ev; if (e.phase !== 'round' || !e.endsAt) no('넘길 단계가 없어요.'); e.paused = 0; e.endsAt = x.now; tick(s, x.now); x.changed = true; },
+    extend: (s, a, x) => { const e = s.ev; if (!e.endsAt) no('지금은 연장할 수 없어요.'); e.endsAt += 6e4; x.changed = true; },
+    pause: (s, a, x) => { const e = s.ev; if (!e.endsAt) no('멈출 시간이 없어요.'); if (e.paused) { const d = x.now - e.paused; e.endsAt += d; if (e.pickAt) e.pickAt += d; e.paused = 0; } else e.paused = x.now; x.changed = true; },
+    hide: (s, a, x) => { const y = s.sessions.find(z => z.id === a.id); if (!y) no('찾을 수 없어요.'); y.hidden = !!a.hidden; x.changed = true; },
+    helpDone: (s, a, x) => { const h = s.help.find(z => z.id === a.id); if (h) h.done = true; x.changed = true; },
+    // 리허설 뒤 처음으로. 신청 정보는 남깁니다.
+    resetEvent: (s, a, x) => { if (a.word !== '초기화') no('확인 문구가 달라요.'); s.sessions = []; s.picks = {}; s.matches = []; s.help = []; s.people = s.people.filter(p => !p.staff); s.people.forEach(p => p.here = false); s.ev = fresh().ev; x.changed = true; },
+    wipe: (s, a, x) => { if (a.word !== '모두 삭제') no('확인 문구가 달라요.'); const c = s.config; Object.assign(s, fresh(), { config: { ...c, applyOpen: false, listOpen: false } }); x.changed = true; },
+  };
+  // who: { admin: true } 또는 { token: '...' }
+  function call(s, op, args, who, ctx) {
+    args = args && typeof args === 'object' ? args : {};
+    const x = { now: ctx.now, tok: ctx.tok, changed: false }; if (tick(s, x.now)) x.changed = true;
+    let data;
+    if (Object.hasOwn(OPEN, op)) data = OPEN[op](s, args, x);
+    else if (Object.hasOwn(MINE, op)) { const p = typeof who.token === 'string' && who.token && s.people.find(o => o.token === who.token); if (!p) { const e = new Oops('차트를 찾을 수 없어요. 링크를 다시 확인해 주세요.'); e.code = 404; throw e; } data = MINE[op](s, args, x, p); }
+    else if (Object.hasOwn(ADMIN, op)) { if (!who.admin) { const e = new Oops('운영진 로그인이 필요해요.'); e.code = 401; throw e; } data = ADMIN[op](s, args, x); }
+    else no('알 수 없는 요청이에요.');
+    return { data: data === undefined ? null : data, changed: x.changed };
+  }
+  const Core = { call, fresh, tick, match, elementOf, lunarToSolar, solar, leapMonth, ageOn, typeFrom, Oops, CAP, ROUNDS, HALF, STAGE, dupes };
+  g.Core = Core; if (typeof module === 'object' && module.exports) module.exports = Core;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>// 체험판: 서버 대신 이 화면 안에서 같은 규칙을 돌리고, 가상 참가자가 함께 움직입니다.
+window.Demo = (() => {
+  const C = Content, E = ['wood', 'fire', 'earth', 'metal', 'water'], tok = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  const N = '달빛토스트 새벽감자 노을산책 떡볶이요정 겨울바다 콩국수 민들레 파란우산 고래밥 재즈피아노 두부한모 여름귤 붕어빵 초록불 라디오 밤양갱 필름카메라 구름빵 솜사탕 호두과자 보리차 단팥죽 유자청 창가자리 이불밖 산책중 느린우체통 복숭아 딸기잼 별사탕 오후세시 종이배 고구마 레몬티 물수제비 첫눈 카스텔라 돌담길 은하수 버터빵 만두왕 낮잠러 책갈피 소나기 감귤농장 야간비행'.split(' ');
+  let s, App; const R = Math.random, any = a => a[Math.floor(R() * a.length)], ctx = () => ({ now: Date.now(), tok });
+  const run = (op, a, who) => Core.call(s, op, a, who || { admin: true }, ctx()).data;
+  function seed() {
+    s = Core.fresh(); s.config.listOpen = true;
+    N.forEach((nick, i) => { const t = C.ORDER[(i * 3) % 5], y = C.TYPES[t].sym, o = C.TYPES[C.ORDER[(i * 3 + 1 + i % 4) % 5]].sym;
+      run('apply', { nick, name: '가상참가', phone: '010555' + String(10000 + i), gender: i % 2 ? 'M' : 'F', type: t, element: E[(i * 7 + (i >> 2)) % 5], real: [y[i % 4], y[(i + 1) % 4]], fake: o[i % 4], ageOk: true, consent: { privacy: true, photo: true, list: i % 9 !== 4 } }); });
+    s.people.forEach((p, i) => { p.bot = true; p.paid = true; p.status = 'confirmed'; });
+  }
+  seed();
+  const tokenOf = id => s.people.find(p => p.id === id);
+  function bots() {
+    const e = s.ev, isBot = id => { const p = tokenOf(id); return p && (p.bot || p.staff); };
+    if (e.phase === 'checkin') s.people.filter(p => p.bot && !p.here).slice(0, 4).forEach(p => p.here = true);
+    if (e.phase === 'round' && !e.paused) s.sessions.filter(x => x.round === e.round && isBot(x.doc)).forEach(x => { const t = tokenOf(x.doc).token;
+      try { if (e.stage === 'pick' && x.ok == null && R() < .12) { const y = tokenOf(x.pat).symptoms, f = y.find(z => z.fake); run('guess', { symptom: (R() < .45 ? f : any(y)).id }, { token: t }); }
+        else if (e.stage === 'diag' && !x.diag && R() < .1) run('diagnose', { id: x.id, text: any(C.DIAG) }, { token: t }); } catch {} });
+    if (e.phase === 'round' && e.stage === 'end') s.sessions.filter(x => x.round === e.round && isBot(x.doc) && !x.diag).forEach(x => x.diag = any(C.DIAG));
+    if (e.phase === 'revisit') s.people.filter(p => p.bot && !s.picks[p.id] && R() < .2).forEach(p => { const v = run('me', {}, { token: p.token }), me = s.people.find(q => !q.bot && !q.staff), l = v.met.map(o => o.id).sort(() => R() - .5).slice(0, 2); if (me && R() < .7 && v.met.some(o => o.id === me.id)) l[0] = me.id; run('revisit', { ids: [...new Set(l)] }, { token: p.token }); });
+  }
+  function me() {
+    let p = s.people.find(q => !q.bot && !q.staff);
+    if (!p) { const r = run('apply', { nick: '새벽라떼', name: '체험', phone: '01055599999', gender: 'F', type: 'mint', element: 'water', real: C.TYPES.mint.sym.slice(0, 2), fake: '고백을 먼저 해봤다', ageOk: true, consent: { privacy: true, photo: true, list: true } }, {}); App.S.token = r.token; p = s.people.find(q => q.token === r.token); }
+    p.status = 'confirmed'; p.paid = true; return p;
+  }
+  function step() { // 다음 장면
+    const e = s.ev;
+    if (e.phase === 'before' || e.phase === 'checkin') { me(); if (e.phase === 'before') run('next'); s.people.forEach(p => p.here = p.status === 'confirmed'); if (!s.sessions.length) run('assign'); run('next'); }
+    else if (e.phase === 'done') { App.toast('행사가 끝났어요. 처음부터 다시 해보세요.'); return; }
+    else if (e.phase === 'round' && e.stage !== 'end') run('skip'); else { bots(); if (e.phase === 'revisit') for (let i = 0; i < 25; i++) bots(); run('next'); }
+    if (App.S.view !== 'admin' && App.S.view !== 'screen') { App.S.sub = null; App.go('me'); } else App.poll(true);
+  }
+  function label() { const e = s.ev; if (e.phase === 'before' || e.phase === 'checkin') return '행사 당일로 가기'; if (e.phase === 'done') return '행사 끝'; if (e.phase === 'round' && e.stage !== 'end') return { talk: '4분 건너뛰기', pick: '고르기 마감', diag: '라운드 끝내기' }[e.stage]; return { swap: '5라운드로', review: '진단서 열기', revisit: '예약 마감하기' }[e.phase] || (e.round === 4 ? '역할 교대로' : e.round === 8 ? '진료 마치기' : e.round + 1 + '라운드로'); }
+  function bar() {
+    const v = App.S.view, tab = v === 'admin' ? 'admin' : v === 'screen' ? 'screen' : 'me';
+    document.querySelectorAll('#demo [data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === tab)); const b = document.querySelector('#step'), t = label(); if (b.textContent !== t) b.textContent = t; b.disabled = s.ev.phase === 'done';
+  }
+  return {
+    call: async (op, a, w) => JSON.parse(JSON.stringify(run(op, a, { token: w.token, admin: true }))),
+    start(A) {
+      App = A;
+      document.querySelector('#demo').addEventListener('click', e => { const d = e.target.dataset; try { if (d.d === 'admin' || d.d === 'screen') App.go(d.d); else if (d.d === 'me') App.go(App.S.token ? 'me' : 'home'); else if (e.target.id === 'step') step(); else if (e.target.id === 'reset') { seed(); App.S.token = null; Object.keys(App.U).forEach(k => delete App.U[k]); Object.assign(App.U, { q: 0, ans: [], real: [], tab: 'live', filter: 'confirmed', round: 1 }); App.go('home'); } } catch (x) { App.toast(x.message); } bar(); });
+      setInterval(() => { Core.tick(s, Date.now()); bots(); bar(); }, 1000);
+      const boot = d => { if (d && d.s) { s = d.s; App.S.token = d.t; Object.assign(App.U, d.u); App.go(d.v); } else { App.U.filter = 'confirmed'; App.go('home'); } bar(); };
+      const h = window.claude && window.claude.hot; if (h && h.snapshot) h.snapshot(() => { const u = { ...App.U }; delete u.name; delete u.phone; return { s, t: App.S.token, u, v: App.S.view }; });
+      if (h && h.ready) h.ready(boot); else boot(h && h.data);
+    },
+  };
+})();
+</script>
+<script>// 화면. 규칙은 core.js, 문구는 content.js에 있습니다.
+(() => {
+  const C = Content, $ = s => document.querySelector(s), app = $('#app');
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const store = { get: k => { try { return JSON.parse(localStorage.getItem('some.' + k)); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('some.' + k) : localStorage.setItem('some.' + k, JSON.stringify(v)); } catch {} } };
+  const demo = window.Demo || null;
+  const S = { view: 'home', token: null, admin: store.get('admin'), d: null, at: 0, off: false, ui: { q: 0, ans: [], real: [], tab: 'live', filter: 'pending', round: 1, picks: null } };
+  const U = S.ui;
+  const draft = demo ? null : store.get('draft'); if (draft) Object.assign(U, draft);
+  const keep = () => { if (!demo) store.set('draft', { nick: U.nick, ans: U.ans, q: U.q, type: U.type, element: U.element, ageOk: U.ageOk, real: U.real, fake: U.fake, step: U.step }); };
+
+  // ── 통신 ──
+  async function api(op, args) {
+    if (demo) return demo.call(op, args, { token: S.token, admin: true });
+    let r, j;
+    try { r = await fetch('api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, args, token: S.token, admin: S.admin }), signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined }); j = await r.json(); }
+    catch { const e = new Error('인터넷 연결을 확인해 주세요.'); e.net = true; throw e; }
+    if (!r.ok) { const e = new Error(j.error || '문제가 생겼어요.'); e.code = r.status; throw e; }
+    return j.data;
+  }
+  let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.className = 'on'; clearTimeout(tt); tt = setTimeout(() => t.className = '', 2800); };
+  let sending = false;
+  async function act(op, args, msg) {
+    if (sending) return false; sending = true;
+    try { const r = await api(op, args); if (msg) toast(msg); await poll(true); return r === null ? true : r; }
+    catch (e) { toast(e.message); if (e.code === 401) logout(); return false; } finally { sending = false; }
+  }
+  const logout = () => { S.admin = null; store.set('admin', null); S.d = null; draw(); };
+
+  // ── 새로 고침 ──
+  let timer, seq = 0;
+  async function poll(now) {
+    clearTimeout(timer); const my = ++seq, v = S.view;
+    const op = { home: 'info', me: 'me', admin: 'dash', print: 'dash', screen: 'screen' }[v];
+    if (op && !((v === 'admin' || v === 'print') && !S.admin && !demo) && !(document.hidden && !now)) {
+      try { const d = await api(op); if (my !== seq || v !== S.view) return; S.d = d; S.at = Date.now(); S.off = false; S.bad = null; draw(); }
+      catch (e) { if (my !== seq) return; if (e.net) S.off = true; else if (e.code === 401) return logout(); else S.bad = e; draw(); }
+    }
+    const live = S.d && S.d.clock && !['before', 'done'].includes(S.d.clock.phase);
+    timer = setTimeout(poll, v === 'screen' || demo ? 1000 : v === 'home' ? 30000 : live || v === 'admin' ? 2000 : 8000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(true); });
+  addEventListener('online', () => poll(true));
+  const left = () => { const c = S.d && S.d.clock; if (!c || c.left == null) return null; return Math.max(0, c.paused ? c.left : c.left - (Date.now() - S.at) / 1000); };
+  const mmss = s => { s = Math.ceil(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let zero = 0;
+  const clocks = () => { const l = left(); document.querySelectorAll('[data-clock]').forEach(e => { const t = l == null ? '' : mmss(l); if (e.textContent !== t) e.textContent = t; }); return l; };
+  setInterval(() => { const l = clocks(); if (l === 0 && Date.now() - zero > 1500) { zero = Date.now(); poll(true); } }, 250);
+
+  // ── 그리기: 내용이 바뀐 때만 다시 그리고, 쓰던 글은 지킵니다 ──
+  let last = '', composing = false, later = false;
+  addEventListener('compositionstart', () => composing = true); addEventListener('compositionend', () => { composing = false; if (later) { later = false; draw(); } });
+  function draw(top) {
+    const h = view(); if (h === last) return fill(); if (composing && !top) { later = true; return; }
+    const f = document.activeElement, id = f && f.id, a = f && f.selectionStart, y = scrollY, sc = [...document.querySelectorAll('.scroll')].map(e => e.scrollLeft);
+    app.innerHTML = last = h; fill();
+    document.querySelectorAll('.scroll').forEach((e, i) => e.scrollLeft = sc[i] || 0);
+    if (id && document.getElementById(id)) { const n = document.getElementById(id); n.focus({ preventScroll: true }); try { if (a != null) n.setSelectionRange(a, a); } catch {} }
+    scrollTo(0, top ? 0 : y);
+  }
+  function fill() { clocks(); document.querySelectorAll('[data-b]').forEach(e => { const v = U[e.dataset.b]; if (e.type === 'checkbox') e.checked = !!v; else if (v != null && e !== document.activeElement || (v != null && e.value === '')) e.value = v; }); }
+  const go = (v, hash) => { S.view = v; S.d = null; last = ''; if (!demo && hash !== undefined && location.hash !== hash) { history.pushState(null, '', hash || location.pathname); } draw(true); poll(true); };
+  addEventListener('input', e => { const b = e.target.dataset && e.target.dataset.b; if (!b) return; U[b] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (e.target.dataset.live) draw(); keep(); });
+  addEventListener('change', e => { if (e.target.dataset && e.target.dataset.live) draw(); });
+
+  // ── 부품 ──
+  const btn = (a, t, o = {}) => `<button class="btn ${o.c || ''}" data-a="${a}"${o.v != null ? ` data-v="${esc(o.v)}"` : ''}${o.off ? ' disabled' : ''}>${esc(t)}</button>`;
+  const inp = (id, label, o = {}) => `<label class="f" for="${id}">${esc(label)}${o.help ? `<small>${esc(o.help)}</small>` : ''}<input id="${id}" data-b="${id}"${o.live ? ' data-live="1"' : ''} type="${o.type || 'text'}" maxlength="${o.max || 60}" placeholder="${esc(o.ph || '')}" autocomplete="${o.ac || 'off'}"${o.mode ? ` inputmode="${o.mode}"` : ''}></label>`;
+  const chk = (id, t, live) => `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-b="${id}"${live ? ' data-live="1"' : ''}><span>${t}</span></label>`;
+  const pick = (a, v, t, on) => `<button class="pick" data-a="${a}" data-v="${esc(v)}" aria-pressed="${!!on}"><i></i>${esc(t)}</button>`;
+  const pulse = c => `<svg class="pulse ${c || ''}" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24H120L132 14L144 24H164L178 3L196 42L210 24H240C248 6 266 6 270 20C274 6 292 6 300 24H400"/></svg>`;
+  const T = k => C.TYPES[k] || { name: '', full: '', color: '#ddd' };
+  const top = (t, back) => `<div class="top">${back ? `<button class="link" data-a="${back}">뒤로</button>` : `<b>${esc(site())}</b>`}<span>${esc(t || '')}</span></div>`;
+  const site = () => (S.d && S.d.cfg && S.d.cfg.site) || S.siteName || '썸 병원';
+  const time = () => `<div class="time" data-clock role="timer"></div>`;
+
+  function view() {
+    if (S.d && S.d.cfg) S.siteName = S.d.cfg.site;
+    const v = { home, test, apply, me, admin, screen, print }[S.view]();
+    return (S.off ? '<p class="warn" role="alert" style="margin:10px">인터넷이 끊겼어요. 다시 연결하고 있어요.</p>' : '') + v;
+  }
+
+  // ── 첫 화면 ──
+  function home() {
+    const c = (S.d && S.d.cfg) || {}, open = c.applyOpen !== false;
+    return `<div class="home"><div class="top"><b>${esc(site())}</b>${S.token ? `<button class="btn s" data-a="mychart">내 차트 열기</button>` : ''}</div>
+    <section class="hero"><div><h1>연애 증상,<br>서로<br>진료해요</h1><p class="say">하룻밤 동안 의사와 환자가 되어 서로의 연애 고민을 진료하는 20대 솔로 파티예요.</p>${btn('start', U.type ? '진료 차트 이어서 만들기' : '내 연애 증상 알아보기')}<p class="small" style="color:var(--ink);margin-top:12px">3분이면 끝나요. 회원가입은 없어요.</p></div>
+    <figure class="chart" aria-label="진료 차트 예시"><h2>진료 차트</h2><dl><dt>환자</dt><dd>새벽라떼 (예시)</dd><dt>증상</dt><dd>좋아하면 오히려 장난친다</dd><dt>증상</dt><dd>답장을 세 번 고쳐 쓴다</dd><dt>증상</dt><dd>고백을 먼저 해봤다</dd></dl>${pulse('beat')}<p style="padding-right:118px">셋 중 하나는 거짓말이에요. 찾을 수 있나요?</p><span class="stamp">진단 대기</span></figure></section>
+    <section class="card"><h2>이렇게 진행돼요</h2><ol class="steps"><li><b>차트를 만들어요</b><p>테스트로 내 연애 증상 2개를 찾고, 가짜 증상 1개를 섞어요.</p></li><li><b>진료실에서 만나요</b><p>의사는 질문하고 환자는 대답해요. 한 번에 7분, 모두 8명을 만나요.</p></li><li><b>가짜를 찾아요</b><p>의사가 맞히면 의사가, 속으면 환자가 컨디션 스틱을 받아요.</p></li><li><b>재진을 예약해요</b><p>또 만나고 싶은 사람을 골라요. 서로 고르면 둘에게만 알려드려요.</p></li></ol></section>
+    <div class="two"><section class="card lime"><h2>언제, 어디서</h2><dl class="info"><dt>날짜</dt><dd>${esc(c.dateText || '')}</dd><dt>장소</dt><dd>${esc(c.place || '')}<br><small>${esc(c.placeDetail || '')}</small></dd><dt>대상</dt><dd>만 19세 이상 20대 솔로 48명<br><small>남녀 각 24명</small></dd><dt>참가비</dt><dd>무료<br><small>노쇼 방지 보증금 1만 원, 참석하면 환급</small></dd></dl>${open ? '' : '<p class="warn">지금은 신청을 받지 않아요. 테스트는 할 수 있어요.</p>'}</section>
+    <section class="card"><h2>자주 묻는 질문</h2><div>${C.FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></section></div>
+    <footer>${esc(site())}은 실제 의료기관이 아니라 역할 놀이 행사예요. 진단과 궁합은 모두 재미로 봐주세요.<br>과도한 음주는 건강을 해칩니다.</footer></div>`;
+  }
+
+  // ── 테스트 ──
+  const years = Array.from({ length: 13 }, (_, i) => 1996 + i);
+  const sel = (id, l, opts) => `<label class="f" for="${id}">${l}<select id="${id}" data-b="${id}" data-live="1"><option value="">선택</option>${opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select></label>`;
+  function test() {
+    const s = U.step || 'who';
+    if (s === 'who') { const lm = U.lunar && Core.leapMonth(+U.by);
+      return `<div class="page">${top('접수', 'home')}<h1>먼저 접수부터<br>할게요</h1><div class="card">${inp('nick', '닉네임', { max: 8, help: '파티에서 불리고 싶은 이름, 2~8자', ph: '예: 새벽라떼' })}<div class="list"><h3>생년월일</h3><div class="row"><button class="pick" data-a="cal" data-v="0" aria-pressed="${!U.lunar}"><i></i>양력</button><button class="pick" data-a="cal" data-v="1" aria-pressed="${!!U.lunar}"><i></i>음력</button></div><div class="row">${sel('by', '년', years)}${sel('bm', '월', Array.from({ length: 12 }, (_, i) => i + 1))}${sel('bd', '일', Array.from({ length: U.lunar ? 30 : 31 }, (_, i) => i + 1))}</div>${lm && lm === +U.bm ? chk('leap', '윤달이에요') : ''}<small>사주 오행을 계산하는 데만 써요. 이 휴대폰 밖으로 보내지 않아요.</small></div></div>${btn('who', '테스트 시작')}</div>`; }
+    if (s === 'q') { const q = C.Q[U.q];
+      return `<div class="page">${top((U.q + 1) + ' / ' + C.Q.length, 'prev')}<div class="bar"><i style="width:${(U.q + 1) / C.Q.length * 100}%"></i></div><h2 style="min-height:2.4em">${esc(q[0])}</h2><div class="list">${q.slice(1).map((t, i) => pick('ans', C.ORDER[i], t, U.ans[U.q] === C.ORDER[i])).join('')}</div><p class="small" style="color:var(--ink);text-align:center">가장 나다운 답을 골라주세요. 정답은 없어요.</p></div>`; }
+    const t = T(U.type);
+    if (s === 'res') return `<div class="page">${top('검사 결과', 'home')}<div class="card" style="background:${t.color}"><p style="font-weight:700">${esc(U.nick)}님의 연애 유형</p><h1>${esc(t.full)}</h1>${pulse()}<p style="font-weight:500">${esc(t.desc)}</p><p><span class="chip">사주 오행 ${C.ELEM[U.element]}</span></p><p style="font-size:14px">${esc(C.ELEM_DESC[U.element])}. 다른 참가자와의 궁합에 쓰여요.</p></div>
+      <div class="card"><h2>진짜 증상 2개</h2><p>나와 맞는 증상을 두 개 골라주세요.</p><div class="list">${t.sym.map(x => pick('real', x, x, U.real.includes(x))).join('')}</div></div>
+      <div class="card"><h2>가짜 증상 1개</h2><p>의사를 속일 거짓말이에요. 그럴듯할수록 좋아요.</p>${inp('fake', '가짜 증상 쓰기', { max: 20, ph: '20자 안으로' })}<p class="small">떠오르지 않으면 골라보세요.</p><div class="list">${fakes().map(x => pick('fakeOf', x, x, U.fake === x)).join('')}</div><button class="link" data-a="mix">다른 예시 보기</button></div>${btn('chart', '차트 완성하기')}<button class="link" data-a="again">테스트 다시 하기</button></div>`;
+    return `<div class="page">${top('내 진료 차트', 'toRes')}${chartCard(U.nick, U.type, U.element, U.real.map(x => ({ text: x })).concat({ text: U.fake, fake: true }))}<p style="font-weight:700">가짜 증상은 당일까지 비밀이에요. 친구에게 자랑할 때도 조심하세요.</p>${btn('toApply', '행사 신청하기')}${btn('share', '결과 이미지 만들기', { c: 'sub' })}</div>`;
+  }
+  const fakes = () => { const l = C.ORDER.filter(k => k !== U.type).flatMap(k => C.TYPES[k].sym), n = (U.mix || 0) * 3; return [0, 1, 2].map(i => l[(n * 5 + i * 5 + 2) % l.length]); };
+  const chartCard = (nick, type, el, sy) => `<div class="card"><div class="top" style="min-height:0"><h2>${esc(nick)}</h2><span class="chip" style="background:${T(type).color}">${esc(T(type).name)}</span></div>${pulse()}<div class="list">${sy.map(x => `<div class="sym ${x.fake ? 'fake' : ''}">${esc(x.text)}${x.fake ? '<span>가짜</span>' : ''}</div>`).join('')}</div><small>사주 오행 ${C.ELEM[el]}</small></div>`;
+
+  // ── 신청 ──
+  function apply() {
+    const closed = S.closed;
+    return `<div class="page">${top('신청', 'toChart')}<h1>입원 신청서</h1>${closed ? '<p class="warn">지금은 신청을 받지 않아요.</p>' : ''}<div class="card">${inp('name', '이름', { ac: 'name', max: 20 })}${inp('phone', '휴대폰 번호', { type: 'tel', mode: 'tel', ac: 'tel', max: 13, ph: '010-0000-0000', help: '확정 안내에만 써요. 다른 참가자에게 보이지 않아요.' })}<div class="list"><h3>성별</h3><div class="row">${pick('gender', 'F', '여성', U.gender === 'F')}${pick('gender', 'M', '남성', U.gender === 'M')}</div></div></div>
+    <div class="card"><h2>확인과 동의</h2><div>${chk('okAge', '<b>[필수]</b> 만 19세 이상 20대이고 솔로예요.')}${chk('okPriv', '<b>[필수]</b> 개인정보 수집에 동의해요.<br><small>이름, 휴대폰 번호, 성별, 닉네임, 유형, 오행, 증상을 신청 확인과 행사 진행에 쓰고, 행사 후 30일 안에 지워요. 동의하지 않으면 신청할 수 없어요.</small>')}${chk('okPhoto', '<b>[필수]</b> 행사 사진과 영상이 SNS에 올라갈 수 있어요.')}${chk('okList', '<b>[선택]</b> 참가자 명단에 닉네임, 유형, 궁합을 보여줘도 돼요.<br><small>선택하지 않으면 ‘비공개 환자’로 보여요. 당일 만나는 상대에게는 닉네임과 증상이 보여요.</small>')}</div></div>
+    <p style="font-weight:700">참가비는 무료예요. 확정 전에 노쇼 방지 보증금 1만 원을 안내해 드리고, 참석하면 돌려드려요.</p>${btn('send', '신청하기', { off: closed })}</div>`;
+  }
+
+  // ── 내 화면 ──
+  function me() {
+    const d = S.d;
+    if (S.bad && S.bad.code === 404) return `<div class="page">${top('')}<div class="card"><h2>차트를 찾을 수 없어요</h2><p>링크가 끝까지 복사됐는지 확인해 주세요. 그래도 안 되면 운영진에게 알려 주세요.</p>${btn('forget', '첫 화면으로')}</div></div>`;
+    if (!d || !d.me) return `<div class="page">${top('')}<p class="boot">차트를 가져오는 중이에요</p></div>`;
+    const m = d.me, c = d.clock;
+    if (m.status !== 'confirmed') return `<div class="page">${top('신청 상태')}<div class="card lime"><h1>${m.status === 'waiting' ? '대기 명단에<br>올랐어요' : '신청서를<br>확인하고 있어요'}</h1><p style="font-weight:700">${m.status === 'waiting' ? '자리가 나면 문자로 알려드릴게요.' : m.paid ? '보증금을 확인했어요. 곧 확정해 드릴게요.' : '확인이 끝나면 문자로 알려드릴게요.'}</p></div>${linkNote()}${chartCard(m.nick, m.type, m.element, m.symptoms)}<button class="link" data-a="cancel">신청 취소하기</button></div>`;
+    if (S.sub === 'list') return listView();
+    const chart = chartCard(m.nick, m.type, m.element, m.symptoms), help = '<button class="link" data-a="help">도움 요청</button>';
+    const P = b => `<div class="page">${b}</div>`;
+    if (c.phase === 'before') return P(`${top('참가 확정')}<div class="card lime"><h1>입원이<br>확정됐어요</h1><p style="font-weight:700">${esc(d.cfg.dateText)}<br>${esc(d.cfg.place)}</p><p>신분증과 이 링크를 꼭 챙겨 주세요.</p></div>${d.listOpen ? btn('list', '참가자 명단과 궁합 보기') : '<div class="card"><h3>참가자 명단</h3><p>행사 며칠 전에 공개돼요. 누가 오는지, 나와의 궁합은 어떤지 볼 수 있어요.</p></div>'}${linkNote()}${chart}<button class="link" data-a="cancel">신청 취소하기</button>`);
+    if (c.phase === 'checkin') return P(top('입장') + (!m.here ? `<div class="card"><h1>도착하셨나요?</h1><p>입구에서 입원 팔찌를 받은 뒤 눌러 주세요.</p>${btn('checkin', '도착했어요')}</div>` : `<div class="card lime"><h1>접수가<br>끝났어요</h1>${d.next ? `<p style="font-weight:700">첫 라운드에 ${d.next.role === 'doc' ? '의사' : '환자'}를 맡아요.</p>` : '<p style="font-weight:700">곧 진료실 번호가 나와요. 이 화면을 켜 두세요.</p>'}</div>${d.next ? roomCard(d.next, '첫 진료실') : ''}`) + (d.listOpen ? btn('list', '참가자 명단과 궁합 보기', { c: 'sub' }) : '') + chart + help);
+    if (c.phase === 'swap') return P(top('역할 교대') + `<div class="card lime"><h1>이제 역할을<br>바꿔요</h1><p style="font-weight:700">의사는 가운을 벗어 환자였던 사람에게 건네주세요.</p>${time()}</div>${d.next ? roomCard(d.next, '다음 진료실') : ''}${scoreCard(d)}${help}`);
+    if (c.phase === 'review') return P(top('진료 끝') + `<div class="card lime"><h1>진단서를<br>정리하고 있어요</h1><p style="font-weight:700">잠시 뒤에 받은 진단서 ${d.diagCount}장을 한꺼번에 열어드려요.</p></div>${scoreCard(d)}${help}`);
+    if (c.phase === 'round') return P(round(d, m, c) + help);
+    return P(after(d, m, c) + (c.phase === 'done' ? '' : help));
+  }
+  const linkNote = () => demo ? '<div class="card"><h3>내 진료 차트 링크</h3><p class="small">실제 사이트에서는 여기서 나만의 차트 링크를 복사해요. 체험판에는 개인 링크가 없어요. 팀원에게 체험판을 보내려면 화면 밖의 공유(Share) 버튼을 써 주세요.</p></div>' : `<div class="card"><h3>이 화면의 주소가 내 진료 차트예요</h3><p class="small">당일에도 이 링크로 들어와요. 다른 사람에게 보내면 내 증상이 보이니 나만 간직하세요.</p>${btn('copyMine', '내 링크 복사', { c: 'sub' })}</div>`;
+  const roomCard = (n, t) => `<div class="card bigroom"><h3>${t}</h3><b>${n.room}번</b><p style="font-weight:700">${n.role === 'doc' ? '의사로 앉아 계세요' : '환자로 찾아가세요'}</p></div>`;
+  const scoreCard = d => `<div class="card"><div class="kpis"><div><b>${d.score.sticks}포</b>받은 컨디션 스틱</div><div><b>${d.score.right}번</b>가짜를 찾은 횟수</div><div><b>${d.diagCount}장</b>도착한 진단서</div></div></div>`;
+  function round(d, m, c) {
+    const n = d.now; if (!n) return top(c.round + '라운드') + '<div class="card"><h2>이번 라운드에는 자리가 없어요</h2><p>가까운 스태프에게 알려 주세요.</p></div>';
+    const doc = n.role === 'doc', r = n.result, st = c.stage;
+    const say = c.paused ? '잠시 멈췄어요' : { talk: doc ? '질문하면서 거짓말을 찾아요' : '들키지 말고 대답해요', pick: doc ? '가짜 증상을 골라요' : '의사가 고르는 중이에요', diag: doc ? '진단서를 쓰고 마무리해요' : '의사가 진단서를 쓰고 있어요', end: '다음 진료를 기다려요' }[st];
+    let h = `<div class="statusbar"><p>${c.round}라운드 · ${n.room}번 진료실<br>${doc ? '의사' : '환자'} · ${say}</p>${st === 'end' ? '' : time()}</div>`;
+    h += `<div class="card" style="background:${T(n.partner.type).color}"><p style="font-weight:700">${doc ? '오늘의 환자' : '담당 의사'}</p><h1>${esc(n.partner.nick)}</h1><p><span class="chip">${esc(T(n.partner.type).name)}</span> <span class="chip">${n.partner.rel} ${n.partner.pct}%</span></p></div>`;
+    if (r) { const f = (doc ? n.symptoms : m.symptoms).find(x => x.id === r.fake);
+      h += `<div class="card ${r.stick ? 'lime' : 'rose'}"><h2>${doc ? (r.ok ? '정확한 진단이에요!' : r.late ? '시간이 지났어요' : '오진이에요') : (r.ok ? '들켰어요' : r.late ? '의사가 고르지 못했어요' : '감쪽같이 속였어요!')}</h2><p>가짜 증상은 <b>${esc(f ? f.text : '')}</b>였어요.</p><p style="font-weight:900">${r.stick ? '컨디션 스틱 1포는 내 거예요. 테이블에서 가져가세요.' : '이번 컨디션 스틱은 ' + esc(n.partner.nick) + '님 거예요.'}</p></div>`;
+      if (doc) h += n.diag && !U.editDiag ? `<div class="card"><h3>보낸 진단서</h3><div class="dx"><b>${esc(n.diag)}</b></div><button class="link" data-a="editDiag">고치기</button></div>` : `<div class="card"><h2>진단서 쓰기</h2><p>${esc(n.partner.nick)}님의 첫인상을 재미있는 병명으로 적어주세요. 외모를 놀리거나 불쾌할 수 있는 말은 쓰지 말아 주세요.</p>${inp('diag', '진단명', { max: 30, ph: '30자 안으로' })}<div class="scroll">${C.DIAG.map(x => `<button class="btn s sub" data-a="diagOf" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>${btn('diagSend', '진단서 보내기')}</div>`;
+      if (d.next) h += roomCard(d.next, '다음 진료실'); else if (c.round === 4 || c.round === 8) h += `<div class="card"><p style="font-weight:700">${c.round === 4 ? '다음은 역할 교대예요. 안내가 나올 때까지 자리에 있어 주세요.' : '마지막 진료였어요. 고생하셨어요!'}</p></div>`;
+      return h; }
+    if (doc) return h + `<div class="card"><h2>${st === 'pick' ? '어떤 게 거짓말일까요?' : '환자의 증상 3개'}</h2><div class="list">${n.symptoms.map(x => st === 'pick' ? pick('sym', x.id, x.text, U.sym === n.id + x.id) : `<div class="sym">${esc(x.text)}</div>`).join('')}</div>${st === 'pick' ? btn('guess', '이걸로 진단하기', { off: !(U.sym || '').startsWith(n.id) || c.paused }) : '<small>하나는 거짓말이에요. 문진이 끝나면 고를 수 있어요.</small>'}</div>${st === 'talk' ? `<div class="card"><h3>이렇게 물어보세요</h3><ul class="list">${n.ask.map(q => `<li>“${esc(q)}”</li>`).join('')}</ul></div>` : ''}`;
+    return h + `<div class="card"><h2>내 증상</h2><div class="list">${m.symptoms.map(x => `<div class="sym ${x.fake ? 'fake' : ''}">${esc(x.text)}${x.fake ? '<span>가짜</span>' : ''}</div>`).join('')}</div><small>휴대폰을 상대에게 보여주지 마세요. 가짜도 진짜처럼 이야기해요.</small></div>`;
+  }
+  function after(d, m, c) {
+    let h = top(c.phase === 'done' ? '퇴원' : '재진 예약');
+    if (c.phase === 'done') h += d.matches.length ? `<div class="card lime"><h1>${d.matches.length > 1 ? '서로 고른<br>사람이 있어요' : esc(d.matches[0].nick) + '님도<br>골랐어요'}</h1>${d.matches.map(x => `<div class="dx"><p style="font-weight:900">${esc(x.nick)}님</p><b>${x.window}번 창구에서 만나요</b><p>${x.turn === 1 ? '지금 바로 가세요' : x.turn + '번째 순서예요. 앞 순서가 끝나면 가세요'}</p></div>`).join('')}<p style="font-weight:700">함께 컨디션을 받고 연락처는 직접 나눠 보세요.</p></div>` : `<div class="card lime"><h1>오늘의 진료가<br>끝났어요</h1><p style="font-weight:700">8명과 만나느라 고생하셨어요. 받은 진단서는 차트에 남아 있어요.</p></div>`;
+    h += `<div class="card"><h2>내가 받은 진단서</h2>${d.diags.length ? d.diags.map(x => `<div class="dx"><small>담당 의사 ${esc(x.from)}</small><b>${esc(x.text)}</b><button class="link" style="justify-self:start;font-size:14px;padding:4px 0" data-a="report" data-v="${esc(x.id)}">불쾌해요, 숨기기</button></div>`).join('') + btn('shareDx', '진단서 이미지 만들기', { c: 'sub' }) : '<p>공개할 진단서가 없어요.</p>'}</div>`;
+    if (c.phase === 'revisit' && !m.staff) { const p = U.picks || d.picks || [];
+      h += d.picks && !U.picks ? `<div class="card rose"><h2>예약을 저장했어요</h2><p>${d.picks.length ? d.met.filter(o => d.picks.includes(o.id)).map(o => esc(o.nick) + '님').join(', ') + '을 골랐어요.' : '아무도 고르지 않았어요.'} 마감 전까지 바꿀 수 있어요.</p>${btn('repick', '다시 고르기', { c: 'sub' })}</div>` : `<div class="card"><h2>또 만나고 싶은 사람</h2><p>3명까지 고를 수 있어요. 서로 고른 경우에만 두 사람에게 알려요. 혼자 고른 건 아무도 몰라요.</p><div class="list">${d.met.map(o => pick('want', o.id, `${o.nick} · ${T(o.type).name} · 궁합 ${o.pct}%`, p.includes(o.id))).join('')}</div>${btn('book', p.length ? p.length + '명 예약하기' : '고르지 않고 마치기')}</div>`; }
+    return h + scoreCard(d);
+  }
+  function listView() {
+    const l = S.people, f = U.ltype || 'all'; if (!l) return `<div class="page">${top('참가자 명단', 'closeList')}<p class="boot">명단을 가져오는 중이에요</p></div>`;
+    const show = l.filter(o => f === 'all' || o.type === f), hid = l.filter(o => o.hidden).length;
+    return `<div class="page">${top('입원 환자 명단', 'closeList')}<h1>누구를 만나게<br>될까요?</h1><div class="scroll">${[['all', '전체']].concat(C.ORDER.map(k => [k, T(k).name])).map(([k, t]) => `<button class="btn s ${f === k ? 'dark' : 'sub'}" data-a="ltype" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+    <div class="ppl">${show.filter(o => !o.hidden).map(o => `<div class="who"><span class="dot" style="background:${T(o.type).color}"></span><div><b>${esc(o.nick)}</b><small>${T(o.type).name} · ${o.rel}</small></div><strong>${o.pct}%</strong></div>`).join('')}${f === 'all' && hid ? `<div class="who"><span class="dot" style="background:#ccc"></span><div><b>비공개 환자 ${hid}명</b><small>당일 진료실에서 만나요</small></div></div>` : ''}${show.length ? '' : '<div class="who">아직 이 유형의 환자가 없어요.</div>'}</div><p class="small" style="color:var(--ink)">사주 오행으로 계산한, 재미로 보는 궁합이에요.</p></div>`;
+  }
+
+  // ── 대형 화면 ──
+  function screen() {
+    const d = S.d; if (!d) return '<p class="boot">연결하는 중이에요</p>';
+    const c = d.clock, big = { before: ['곧 문을 열어요', ''], checkin: ['접수하고 있어요', '팔찌를 받고 QR을 찍어 주세요'], swap: ['역할을 바꿔요', '가운을 벗어 상대에게 건네주세요'], review: ['진료가 끝났어요', '곧 진단서를 열어드려요'], revisit: ['재진 예약 시간', '또 만나고 싶은 사람을 골라 주세요'], done: ['모두 퇴원하세요!', '오늘 만나서 반가웠어요'] }[c.phase];
+    const st = { talk: '문진 중', pick: '가짜 증상을 골라 주세요', diag: '진단서를 쓰고 다음 자리로', end: '잠시 뒤 다음 진료를 시작해요' }[c.stage];
+    return `<div class="screen"><header><span>${esc(d.cfg.site)}</span><span>${c.phase === 'round' ? c.round + ' / 8 라운드' : ''}</span></header><main>${c.phase === 'round' ? `<p class="cap">${c.paused ? '잠시 멈췄어요' : st}</p>${c.stage === 'end' ? '' : '<div class="huge" data-clock></div>'}` : `<p class="cap" style="font-size:clamp(44px,15vmin,220px)">${big[0]}</p><p class="cap" style="font-size:clamp(22px,5vmin,70px)">${big[1]}</p>${c.phase === 'swap' ? '<div class="huge" style="font-size:22vmin" data-clock></div>' : ''}`}</main><footer>${d.seen ? `<span>찾아낸 거짓말 ${d.found}개</span><span>감쪽같이 속은 진료 ${d.seen - d.found}번</span>` : '<span></span>'}</footer></div>`;
+  }
+
+  // ── 운영진 ──
+  const G = { F: '여', M: '남' }, ST = { pending: '확인 중', confirmed: '확정', waiting: '대기' };
+  function admin() {
+    if (!S.admin && !demo) return `<div class="page">${top('운영진')}<form class="card" data-f="login"><h2>운영진 로그인</h2><label class="f" for="pw">비밀번호<input id="pw" type="password" autocomplete="current-password"></label><button class="btn">들어가기</button></form></div>`;
+    const d = S.d; if (!d || !d.people) return '<p class="boot">불러오는 중이에요</p>';
+    const ok = d.people.filter(p => p.status === 'confirmed' && !p.staff), n = g => ok.filter(p => p.gender === g).length;
+    const tabs = [['live', '진행'], ['people', '신청'], ['rooms', '출석·배정'], ['care', '진단서·설정']];
+    return `<div class="adm"><div class="top"><b>${esc(d.cfg.site)} 운영</b>${demo ? '' : '<button class="btn s sub" data-a="logout">로그아웃</button>'}</div><nav class="tabs">${tabs.map(([k, t]) => `<button data-a="tab" data-v="${k}" aria-pressed="${U.tab === k}">${t}${k === 'live' && d.help.length ? ' (도움 ' + d.help.length + ')' : ''}</button>`).join('')}</nav>${{ live, people, rooms, care }[U.tab](d, ok, n)}</div>`;
+  }
+  const PH = { before: '행사 전', checkin: '입장', swap: '역할 교대', review: '진단서 확인', revisit: '재진 예약', done: '행사 끝' }, SG = { talk: '문진', pick: '가짜 고르기', diag: '진단서', end: '라운드 끝' };
+  function live(d, ok) {
+    const c = d.clock, n = d.next, cur = d.rooms.filter(r => r.round === c.round), late = cur.filter(r => r.ok == null);
+    return `<div class="cols"><section class="card"><p style="font-weight:700">지금</p><h1>${c.phase === 'round' ? c.round + '라운드 · ' + SG[c.stage] : PH[c.phase]}${c.paused ? ' (멈춤)' : ''}</h1>${c.left != null ? '<div class="time" style="text-align:left" data-clock></div>' : ''}
+      ${n ? `${n.block ? `<p class="small">${esc(n.block)}</p>` : ''}${btn('next', n.label, { off: !!n.block })}` : '<p>모든 순서가 끝났어요. 자료는 30일 안에 지워 주세요.</p>'}
+      ${c.phase === 'review' ? '<p class="warn">공개하기 전에 ‘진단서·설정’에서 불쾌한 문구가 없는지 확인해 주세요.</p>' : ''}
+      ${c.left != null ? `<div class="ctl">${btn('pause', c.paused ? '다시 시작' : '일시정지', { c: 's sub' })}${btn('extend', '1분 늘리기', { c: 's sub' })}${c.phase === 'round' ? btn('skip', { talk: '바로 고르기로', pick: '고르기 마감', diag: '라운드 끝내기' }[c.stage], { c: 's sub' }) : ''}</div>` : ''}
+      ${c.phase === 'round' && c.stage === 'pick' ? `<p>${late.length ? '아직 고르지 않은 진료실: ' + late.map(r => r.room + '번').join(', ') : '모두 골랐어요.'}</p>` : ''}</section>
+      <div class="list" style="gap:16px"><section class="card ${d.help.length ? 'rose' : ''}"><h3>도움 요청</h3>${d.help.length ? d.help.map(h => `<div class="row" style="align-items:center"><p><b>${esc(h.nick)}</b>${h.room ? ' · ' + h.room + '번 진료실' : ''}</p>${btn('helpDone', '처리 완료', { c: 's', v: h.id })}</div>`).join('') : '<p>없어요.</p>'}</section>
+      <section class="card"><div class="kpis"><div><b>${ok.filter(p => p.here).length} / ${ok.length}</b>출석</div><div><b>${d.rooms.filter(r => r.ok).length}</b>찾은 거짓말</div>${c.phase === 'revisit' ? `<div><b>${d.booked}</b>예약한 사람</div>` : ''}${c.phase === 'done' ? `<div><b>${d.pairs}</b>연결된 쌍</div>` : ''}</div></section>
+      <section class="card"><h3>오늘의 명의 순위</h3>${d.rank.length ? `<ol class="list">${d.rank.map((r, i) => `<li>${i + 1}위 <b>${esc(r.nick)}</b> · ${r.right}번 정답 · 평균 ${(r.ms / r.right / 1000).toFixed(1)}초</li>`).join('')}</ol><small>정답 수가 같으면 고른 시간의 합이 짧은 사람이 앞서요.</small>` : '<p>아직 진단이 없어요.</p>'}</section></div></div>`;
+  }
+  function people(d, ok, n) {
+    const l = d.people.filter(p => !p.staff), f = U.filter, show = l.filter(p => f === 'all' || p.status === f);
+    return `<section class="card"><div class="kpis"><div><b>${n('F')} / 24</b>확정 여성</div><div><b>${n('M')} / 24</b>확정 남성</div><div><b>${l.filter(p => p.status === 'pending').length}</b>확인 중</div><div><b>${l.filter(p => p.status === 'waiting').length}</b>대기</div></div>
+      <div class="ctl">${[['pending', '확인 중'], ['confirmed', '확정'], ['waiting', '대기'], ['all', '전체']].map(([k, t]) => `<button class="btn s ${f === k ? 'dark' : 'sub'}" data-a="filter" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}${btn('copyAll', '확정자 명단 복사', { c: 's' })}</div>
+      <div>${show.length ? show.map(p => `<div class="p"><div class="h"><span class="dot" style="background:${T(p.type).color}"></span><b>${esc(p.nick)}</b><span>${esc(p.name)} · ${G[p.gender]} · ${esc(p.phone)}</span><span class="chip">${ST[p.status]}</span>${p.list ? '' : '<span class="chip">명단 비공개</span>'}</div><div class="ctl">${btn('paid', p.paid ? '보증금 확인됨' : '보증금 확인', { c: 's ' + (p.paid ? 'dark' : 'sub'), v: p.id })}${p.status !== 'confirmed' ? btn('confirm', '확정하기', { c: 's', v: p.id }) : btn('sms', '안내 문자 복사', { c: 's', v: p.id })}${p.status !== 'waiting' ? btn('wait', '대기로', { c: 's sub', v: p.id }) : ''}${btn('del', '삭제', { c: 's sub', v: p.id })}</div></div>`).join('') : '<p>해당하는 신청이 없어요.</p>'}</div></section>`;
+  }
+  function rooms(d, ok) {
+    const nm = Object.fromEntries(d.people.map(p => [p.id, p])), r = U.round, l = d.rooms.filter(x => x.round === r), can = r >= d.openRound, seat = [...new Set(d.rooms.flatMap(x => [x.doc, x.pat]))].map(i => nm[i]).filter(Boolean), out = ok.filter(p => !seat.includes(p));
+    const so = (id, t, a) => `<label class="f" for="${id}">${t}<select id="${id}" data-b="${id}">${a.map(([v, x]) => `<option value="${esc(v)}">${esc(x)}</option>`).join('')}</select></label>`;
+    return `<div class="cols"><section class="card"><h2>진료실 배정</h2>${d.rooms.length ? `${d.dupes ? `<p class="warn">같은 사람을 두 번 만나는 경우가 ${d.dupes}건 있어요.</p>` : ''}<div class="ctl">${[1, 2, 3, 4, 5, 6, 7, 8].map(k => `<button class="btn s ${k === r ? 'dark' : 'sub'}" data-a="round" data-v="${k}" aria-pressed="${k === r}">${k}</button>`).join('')}</div><div class="rooms">${l.map(x => `<div><b>${x.room}번</b><br>의사 ${esc(nm[x.doc] && nm[x.doc].nick)}<br>환자 ${esc(nm[x.pat] && nm[x.pat].nick)}</div>`).join('')}</div>
+      ${can ? `<h3>환자 자리 바꾸기</h3><div class="row">${so('sa', '진료실', l.map(x => [x.room, x.room + '번']))}${so('sb', '진료실', l.map(x => [x.room, x.room + '번']))}</div>${btn('swapRooms', r + '라운드에서 두 환자 바꾸기', { c: 'sub' })}` : '<p class="small">이미 시작한 라운드예요.</p>'}
+      <h3>사람 교체</h3><p class="small">먼저 가거나 늦게 온 사람이 있을 때 다음 라운드부터 바꿔요.</p>${so('ro', '나갈 사람', [['', '선택']].concat(seat.map(p => [p.id, p.nick + ' (' + G[p.gender] + ')'])))}${so('ri', '대신 앉을 사람', [['', '당직 스태프']].concat(out.map(p => [p.id, p.nick + ' (' + G[p.gender] + ')'])))}${btn('replace', '교체하기', { c: 'sub' })}
+      ${seat.some(p => p.staff) ? `<h3>당직 스태프 링크</h3><p class="small">스태프도 이 링크로 역할 화면을 봐요.</p><div class="ctl">${seat.filter(p => p.staff).map(p => btn('copyLink', p.nick, { c: 's sub', v: p.id })).join('')}</div>` : ''}` : '<p>출석을 확인한 뒤 배정을 만들어 주세요. 8라운드 모두 다른 사람을 만나고, 궁합이 높은 사람을 먼저 만나요. 빈자리에는 당직 스태프가 앉아요.</p>'}
+      ${d.openRound === 1 && ['before', 'checkin'].includes(d.clock.phase) ? btn('assign', d.rooms.length ? '배정 다시 만들기' : '배정 만들기') : ''}${demo ? '' : btn('print', '팔찌 QR과 종이 배정표 인쇄', { c: 'sub' })}</section>
+      <section class="card"><h2>출석 ${ok.filter(p => p.here).length} / ${ok.length}</h2><p class="small">참가자가 휴대폰에서 직접 누르거나, 여기서 체크해요.</p><div>${ok.map(p => `<label class="chk"><input type="checkbox" data-here="${p.id}"${p.here ? ' checked' : ''}><span><b>${esc(p.nick)}</b> ${esc(p.name)} · ${G[p.gender]}</span></label>`).join('') || '<p>확정된 참가자가 없어요.</p>'}</div></section></div>`;
+  }
+  function care(d) {
+    if (!U.cfgIn) { U.cfgIn = 1; Object.assign(U, { c_site: d.cfg.site, c_date: d.cfg.dateText, c_day: d.cfg.eventDay, c_place: d.cfg.place, c_pd: d.cfg.placeDetail }); }
+    const l = [...d.diags].sort((a, b) => b.reported - a.reported);
+    return `<div class="cols"><section class="card"><h2>진단서 ${l.length}장</h2><p class="small">불쾌한 문구는 공개 전에 숨겨 주세요. 받은 사람이 신고하면 바로 숨겨져요.</p><div>${l.map(x => `<div class="p"><p><b>${esc(x.text)}</b>${x.reported ? ' <span class="chip">신고됨</span>' : ''}<br><small>${esc(x.from)} → ${esc(x.to)}</small></p><div>${btn('hide', x.hidden ? '다시 보이기' : '숨기기', { c: 's ' + (x.hidden ? 'dark' : 'sub'), v: x.id })}</div></div>`).join('') || '<p>아직 없어요.</p>'}</div></section>
+      <section class="card"><h2>설정</h2><div class="ctl">${btn('tog', d.cfg.applyOpen ? '신청 받는 중' : '신청 닫힘', { c: 's ' + (d.cfg.applyOpen ? '' : 'sub'), v: 'applyOpen' })}${btn('tog', d.cfg.listOpen ? '명단 공개 중' : '명단 비공개', { c: 's ' + (d.cfg.listOpen ? '' : 'sub'), v: 'listOpen' })}</div>
+      ${d.rooms.length ? '' : `<div class="list"><h3>먼저 의사를 맡을 쪽</h3><div class="row">${pick('first', 'F', '여성', d.cfg.firstDoctor === 'F')}${pick('first', 'M', '남성', d.cfg.firstDoctor === 'M')}</div></div>`}
+      ${inp('c_site', '사이트 이름')}${inp('c_date', '날짜 안내 문구')}${inp('c_day', '행사 날짜 (나이 계산용)', { type: 'date' })}${inp('c_place', '장소')}${inp('c_pd', '주소')}${btn('saveCfg', '설정 저장')}
+      <h3>정리</h3>${btn('resetEv', '리허설 기록 초기화', { c: 'sub' })}${btn('wipe', '모든 참가자 자료 삭제', { c: 'sub' })}</section></div>`;
+  }
+  const linkOf = t => demo ? '(배포한 뒤 개인 링크가 들어가요)' : location.origin + location.pathname + '#my-' + t;
+  function print() {
+    const d = S.d; if (!d || !d.people) return admin();
+    const ok = d.people.filter(p => p.status === 'confirmed'), nm = Object.fromEntries(d.people.map(p => [p.id, p]));
+    const qr = t => { const q = qrcode(0, 'M'); q.addData(linkOf(t)); q.make(); return q.createSvgTag({ cellSize: 2, margin: 2, scalable: true }); };
+    return `<div class="print"><div class="noprint" style="display:grid;gap:10px;margin-bottom:20px;max-width:480px"><button class="btn" data-a="doPrint">인쇄하기</button><button class="btn sub" data-a="toAdmin">운영 화면으로</button><p>개인 링크가 담긴 QR이에요. 남은 종이는 행사 후 꼭 파기해 주세요.</p></div>
+    <h2>입원 팔찌 QR</h2><div class="bands">${ok.map(p => `<div class="band">${qr(p.token)}<div><b>${esc(p.nick)}</b><br>${esc(T(p.type).name)}</div></div>`).join('')}</div>
+    ${d.rooms.length ? `<div class="pg"></div><h2>개인별 진료 순서</h2><table><tr><th>닉네임</th>${[1, 2, 3, 4, 5, 6, 7, 8].map(r => `<th>${r}R</th>`).join('')}</tr>${ok.map(p => `<tr><td><b>${esc(p.nick)}</b></td>${[1, 2, 3, 4, 5, 6, 7, 8].map(r => { const x = d.rooms.find(y => y.round === r && (y.doc === p.id || y.pat === p.id)); return `<td>${x ? x.room + '번 ' + (x.doc === p.id ? '의사' : '환자') + '<br>' + esc(nm[x.doc === p.id ? x.pat : x.doc].nick) : ''}</td>`; }).join('')}</tr>`).join('')}</table>` : ''}</div>`;
+  }
+
+  // ── 대화 상자, 복사, 이미지 ──
+  const dlg = $('#dlg');
+  function ask(title, body, yes, word) { return new Promise(res => {
+    dlg.innerHTML = `<form method="dialog" class="in"><h2>${esc(title)}</h2><p>${esc(body)}</p>${word ? `<label class="f" for="word">확인을 위해 ‘${esc(word)}’라고 적어 주세요<input id="word" autocomplete="off"></label>` : ''}<button class="btn" value="y">${esc(yes)}</button><button class="btn sub" value="n" formnovalidate>그만두기</button></form>`;
+    dlg.onclose = () => { const w = $('#word'); res(dlg.returnValue === 'y' ? (word ? w.value.trim() : true) : false); }; dlg.returnValue = ''; dlg.showModal(); }); }
+  async function copy(t, m) { try { await navigator.clipboard.writeText(t); toast(m); } catch { dlg.innerHTML = `<form method="dialog" class="in"><h2>길게 눌러 복사해 주세요</h2><textarea rows="6" readonly></textarea><button class="btn">닫기</button></form>`; dlg.querySelector('textarea').value = t; dlg.onclose = null; dlg.showModal(); dlg.querySelector('textarea').select(); } }
+  async function image(title, name, lines, color) {
+    await document.fonts.ready; const W = 1080, H = 1350, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d'), D = "'Black Han Sans','Noto Sans KR',sans-serif";
+    const wrap = (t, w) => { const o = []; let l = ''; for (const ch of t) { if (g.measureText(l + ch).width > w && l) { o.push(l.trim()); l = ''; } l += ch; } return o.concat(l.trim()); };
+    g.fillStyle = '#E83986'; g.fillRect(0, 0, W, H); g.fillStyle = '#17070F'; g.fillRect(96, 116, 912, 1140); g.fillStyle = color; g.fillRect(76, 96, 912, 1140); g.lineWidth = 6; g.strokeStyle = '#17070F'; g.strokeRect(76, 96, 912, 1140);
+    g.fillStyle = '#17070F'; g.textBaseline = 'top'; g.font = `44px ${D}`; g.fillText(title, 136, 156); let fs = 96; do g.font = `${fs}px ${D}`; while (g.measureText(name).width > 790 && (fs -= 4) > 56); let y = 232; for (const l of wrap(name, 790)) { g.fillText(l, 136, y); y += 112; }
+    g.beginPath(); g.lineWidth = 10; g.lineJoin = 'round'; y += 50; [[136, 0], [360, 0], [390, -40], [420, 0], [470, 0], [505, -80], [550, 70], [585, 0], [928, 0]].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](a, y + b)); g.stroke(); y += 110;
+    for (const [s, t] of lines) { g.font = "500 34px 'Noto Sans KR',sans-serif"; if (s) { g.fillText(s, 136, y); y += 48; } g.font = `54px ${D}`; for (const l of wrap(t, 790)) { if (y > 1130) break; g.fillText(l, 136, y); y += 68; } y += 24; }
+    g.font = `40px ${D}`; g.fillText(site(), 136, 1160);
+    dlg.innerHTML = `<form method="dialog" class="in"><img alt="${esc(title + ' ' + name)}" src="${c.toDataURL('image/png')}"><p>이미지를 길게 눌러 저장하세요.</p><button class="btn">닫기</button></form>`; dlg.onclose = null; dlg.showModal();
+  }
+
+  // ── 누르면 ──
+  const P = id => S.d.people.find(p => p.id === id);
+  const A = {
+    home: () => go('home', ''), start: () => { U.step = U.type ? (U.real.length === 2 && U.fake ? 'chart' : 'res') : U.ans.length && U.element ? 'q' : 'who'; go('test', '#test'); }, mychart: () => go('me', '#my-' + S.token),
+    cal: v => { U.lunar = v === '1'; draw(); },
+    who: () => { const n = (U.nick || '').replace(/\s+/g, ' ').trim(); if (n.length < 2) return toast('닉네임을 2자 이상 적어 주세요.'); const [y, m, d] = [+U.by, +U.bm, +U.bd]; if (!y || !m || !d) return toast('생년월일을 골라 주세요.');
+      const iso = U.lunar ? Core.lunarToSolar(y, m, d, !!U.leap && Core.leapMonth(y) === m) : Core.solar(y, m, d); if (!iso) return toast('없는 날짜예요. 다시 확인해 주세요.');
+      const day = (S.cfg && S.cfg.eventDay) || '2027-01-30', age = Core.ageOn(iso, day); U.nick = n; U.element = Core.elementOf(iso); U.ageOk = age >= 19 && age <= 29; delete U.by; delete U.bm; delete U.bd; U.step = 'q'; U.q = 0; U.ans = []; keep(); draw(true); },
+    ans: v => { U.ans[U.q] = v; if (U.q < C.Q.length - 1) U.q++; else { const t = Core.typeFrom(U.ans); if (t !== U.type) { U.real = []; U.fake = ''; } U.type = t; U.step = 'res'; } keep(); draw(true); },
+    prev: () => { if (U.q) U.q--; else U.step = 'who'; keep(); draw(true); },
+    real: v => { U.real = U.real.includes(v) ? U.real.filter(x => x !== v) : U.real.concat(v).slice(-2); keep(); draw(); },
+    fakeOf: v => { U.fake = v; const e = $('#fake'); if (e) e.value = v; keep(); draw(); }, mix: () => { U.mix = (U.mix || 0) + 1; draw(); },
+    chart: () => { U.fake = (U.fake || '').replace(/\s+/g, ' ').trim(); if (U.real.length !== 2) return toast('진짜 증상을 2개 골라 주세요.'); if (U.fake.length < 2) return toast('가짜 증상을 적어 주세요.'); if (T(U.type).sym.includes(U.fake)) return toast('내 유형의 증상 말고 다른 걸로 써 주세요.'); U.step = 'chart'; keep(); draw(true); },
+    toRes: () => { U.step = 'res'; draw(true); }, again: async () => { if (await ask('테스트를 다시 할까요?', '지금 결과는 사라져요.', '다시 하기')) { Object.assign(U, { step: 'who', ans: [], q: 0, real: [], fake: '', type: null, element: null }); keep(); draw(true); } },
+    toApply: () => { if (!U.ageOk) return toast('행사일 기준 만 19~29세만 신청할 수 있어요.'); go('apply', '#apply'); api('info').then(i => { S.closed = !i.cfg.applyOpen; draw(); }, () => {}); }, toChart: () => { U.step = 'chart'; go('test', '#test'); },
+    share: () => image(U.nick + '님의 연애 유형', T(U.type).full, [['', T(U.type).desc]], T(U.type).color),
+    gender: v => { U.gender = v; draw(); },
+    send: async () => { if (sending) return; sending = true; try { const r = await api('apply', { nick: U.nick, name: U.name, phone: U.phone, gender: U.gender, type: U.type, element: U.element, real: U.real, fake: U.fake, ageOk: !!(U.okAge && U.ageOk), consent: { privacy: !!U.okPriv, photo: !!U.okPhoto, list: !!U.okList } });
+        S.token = r.token; if (!demo) { store.set('token', r.token); store.set('draft', null); } delete U.name; delete U.phone; sending = false; go('me', '#my-' + r.token); } catch (e) { sending = false; toast(e.message); } },
+    copyMine: () => copy(linkOf(S.token), '링크를 복사했어요.'), forget: () => { S.token = null; S.bad = null; store.set('token', null); go('home', ''); },
+    cancel: async () => { if (!await ask('신청을 취소할까요?', '차트와 신청 정보가 모두 지워져요.', '취소하기')) return; try { await api('cancel'); A.forget(); toast('신청을 취소했어요.'); } catch (e) { toast(e.message); } },
+    checkin: () => act('checkin'), help: async () => { if (await ask('도움이 필요하신가요?', '스태프에게만 알려요. 상대는 알 수 없어요.', '도움 요청하기')) act('help', {}, '스태프에게 알렸어요.'); },
+    list: async () => { S.sub = 'list'; S.people = null; draw(true); try { S.people = await api('list'); draw(); } catch (e) { S.sub = null; toast(e.message); draw(); } }, closeList: () => { S.sub = null; draw(true); }, ltype: v => { U.ltype = v; draw(); },
+    sym: v => { U.sym = S.d.now.id + v; draw(); }, guess: () => act('guess', { symptom: U.sym.slice(S.d.now.id.length) }),
+    diagOf: v => { U.diag = v; const e = $('#diag'); e.value = v; }, editDiag: () => { U.editDiag = true; U.diag = S.d.now.diag; draw(); },
+    diagSend: async () => { if (await act('diagnose', { id: S.d.now.id, text: U.diag }, '진단서를 보냈어요.')) { U.editDiag = false; U.diag = ''; draw(); } },
+    want: v => { const p = U.picks || S.d.picks || []; if (!p.includes(v) && p.length >= 3) return toast('3명까지 고를 수 있어요.'); U.picks = p.includes(v) ? p.filter(x => x !== v) : p.concat(v); draw(); },
+    book: async () => { if (await act('revisit', { ids: U.picks || [] }, '예약을 저장했어요.')) { U.picks = null; draw(true); } }, repick: () => { U.picks = S.d.picks; draw(); },
+    report: async v => { if (await ask('이 진단서를 숨길까요?', '바로 숨기고 운영진에게 알려요. 쓴 사람에게는 알리지 않아요.', '숨기기')) act('report', { id: v }, '숨겼어요.'); },
+    shareDx: () => image(S.d.me.nick + '님의', '진단서', S.d.diags.slice(0, 4).map(x => ['', x.text]), '#FBFBF7'),
+    // 운영진
+    logout, tab: v => { U.tab = v; if (v === 'care') U.cfgIn = 0; draw(true); }, filter: v => { U.filter = v; draw(); }, round: v => { U.round = +v; U.sa = U.sb = undefined; draw(); },
+    next: async () => { const c = S.d.clock, n = S.d.next; if (['done', 'revisit'].includes(n.to) && !await ask(n.label, n.to === 'done' ? '예약을 마감하면 되돌릴 수 없어요.' : '숨기지 않은 진단서가 모두 공개돼요.', '계속하기')) return; act('next', { from: c.phase + c.round }); },
+    pause: () => act('pause'), extend: () => act('extend', {}, '1분 늘렸어요.'), skip: () => act('skip'), helpDone: v => act('helpDone', { id: v }),
+    paid: v => act('person', { id: v, paid: !P(v).paid }), confirm: v => act('person', { id: v, status: 'confirmed' }, '확정했어요. 안내 문자를 보내 주세요.'), wait: v => act('person', { id: v, status: 'waiting' }),
+    del: async v => { if (await ask('신청을 삭제할까요?', P(v).nick + '님의 정보가 모두 지워져요.', '삭제하기')) act('remove', { id: v }, '삭제했어요.'); },
+    sms: v => { const p = P(v), c = S.d.cfg; copy(`[${c.site}] ${p.nick}님, 참가가 확정됐어요!\n${c.dateText} / ${c.place}\n아래는 나만의 진료 차트 링크예요. 당일에도 쓰니 다른 사람에게 보내지 마세요.\n${linkOf(p.token)}`, p.nick + '님 안내 문자를 복사했어요.'); }, copyLink: v => demo ? toast('체험판에는 개인 링크가 없어요.') : copy(linkOf(P(v).token), '링크를 복사했어요.'),
+    copyAll: () => copy(['닉네임\t이름\t성별\t연락처\t유형\t보증금'].concat(S.d.people.filter(p => p.status === 'confirmed' && !p.staff).map(p => [p.nick, p.name, G[p.gender], p.phone, T(p.type).name, p.paid ? '확인' : ''].map(v => /^[=+\-@]/.test(v) ? "'" + v : v).join('\t'))).join('\n'), '복사했어요. 스프레드시트에 붙여넣으세요.'),
+    assign: async () => { if (S.d.rooms.length && !await ask('배정을 다시 만들까요?', '지금 배정과 직접 바꾼 자리가 사라져요.', '다시 만들기')) return; const r = await act('assign'); if (r) toast(`${r.people}명 배정 완료.${r.staff ? ` 당직 스태프 ${r.staff}명이 필요해요.` : ''}${r.noBest ? ` 천생연분을 못 만나는 사람 ${r.noBest}명.` : ''}`); },
+    swapRooms: () => { const l = S.d.rooms.filter(x => x.round === U.round); act('swapRooms', { round: U.round, a: $('#sa').value || l[0].room, b: $('#sb').value }, '자리를 바꿨어요.'); },
+    replace: async () => { const o = $('#ro').value; if (!o) return toast('나갈 사람을 골라 주세요.'); const r = await act('replace', { out: o, in: $('#ri').value || null }); if (r) { U.ro = U.ri = ''; toast(r.nick + '님이 다음 라운드부터 앉아요.'); } },
+    hide: v => act('hide', { id: v, hidden: !S.d.diags.find(x => x.id === v).hidden }), tog: v => act('config', { set: { [v]: !S.d.cfg[v] } }), first: v => act('config', { set: { firstDoctor: v } }),
+    saveCfg: () => act('config', { set: { site: U.c_site, dateText: U.c_date, eventDay: U.c_day, place: U.c_place, placeDetail: U.c_pd } }, '저장했어요.'),
+    resetEv: async () => { const w = await ask('리허설 기록을 지울까요?', '출석, 배정, 진단서, 예약이 지워져요. 신청 정보는 남아요.', '초기화하기', '초기화'); if (w !== false) act('resetEvent', { word: w }, '처음 상태로 돌렸어요.'); },
+    wipe: async () => { const w = await ask('모든 자료를 삭제할까요?', '신청자 정보와 행사 기록이 전부 지워지고 되돌릴 수 없어요.', '모두 삭제하기', '모두 삭제'); if (w !== false) act('wipe', { word: w }, '모두 삭제했어요.'); },
+    print: () => go('print', '#print'), doPrint: () => window.print(), toAdmin: () => go('admin', '#admin'),
+  };
+  addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (b && !b.disabled && A[b.dataset.a]) A[b.dataset.a](b.dataset.v); });
+  addEventListener('change', e => { const h = e.target.dataset && e.target.dataset.here; if (h) act('person', { id: h, here: e.target.checked }); });
+  addEventListener('submit', async e => { if (!e.target.dataset.f) return; e.preventDefault(); try { S.admin = await api('login', { password: $('#pw').value }); store.set('admin', S.admin); go('admin'); } catch (x) { toast(x.message); } });
+
+  // ── 시작 ──
+  function route() {
+    const h = location.hash.slice(1); S.sub = null;
+    if (h.startsWith('my-')) { S.token = h.slice(3); store.set('token', S.token); return go('me'); }
+    if (h === 'test' || (h === 'apply' && !U.type)) return go('test'); if (h === 'apply') return go('apply');
+    if (h === 'admin' || h === 'screen' || h === 'print') return go(h);
+    go('home');
+  }
+  window.App = { S, U, go, draw, poll, toast, act };
+  if (demo) demo.start(window.App); else {
+    S.token = store.get('token'); addEventListener('popstate', route); addEventListener('hashchange', route);
+    fetch('api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"op":"info"}' }).then(r => r.json()).then(j => { S.cfg = j.data.cfg; S.siteName = S.cfg.site; }).catch(() => {});
+    route();
+  }
+})();
+</script>
+</body></html>
